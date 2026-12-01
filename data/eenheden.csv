@@ -999,3 +999,4 @@ kubieke_zettameter;kubieke zettameter;Zm³;meter[c=21]^3;volume;si;"Afgeleid uit
 kubieke_yottameter;kubieke yottameter;Ym³;meter[c=24]^3;volume;si;"Afgeleid uit SI-lengtemaat; exacte verhouding."
 kubieke_ronnameter;kubieke ronnameter;Rm³;meter[c=27]^3;volume;si;"Afgeleid uit SI-lengtemaat; exacte verhouding."
 kubieke_quettameter;kubieke quettameter;Qm³;meter[c=30]^3;volume;si;"Afgeleid uit SI-lengtemaat; exacte verhouding."
+kilometer_per_uur;kilometer per uur;km/h;kilometer[]*uur[]^-1;snelheid;si;"Veelvoorkomende eenheid van snelheid."
