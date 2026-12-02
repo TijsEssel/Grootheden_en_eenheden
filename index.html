@@ -1,11 +1,88 @@
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>De Wondere Wereld | Omzettingen</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=STIX+Two+Math&display=swap" rel="stylesheet">
+<html lang="nl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De Wondere Wereld | Omzettingen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f9f6ee;--ink:#29251f;--muted:#756b5d;--line:#b8aa92;--wash:#ede6d7;--accent:#795b3d}*{box-sizing:border-box}body{margin:0;background:#e5e0d4;color:var(--ink);font-family:'STIX Two Math','Cambria Math',Georgia,serif;font-size:16px;line-height:1.4}.sheet{max-width:760px;min-height:96vh;margin:20px auto;padding:38px 58px 25px;background:var(--paper);box-shadow:0 2px 18px #33271618;position:relative}.sheet:before{content:"";position:absolute;inset:12px;border:1px solid #e2d9c8;pointer-events:none}header{text-align:center}.brand{font-family:'IM Fell English',Georgia,serif;text-transform:uppercase;letter-spacing:.15em;font-size:25px;line-height:1.1}.brand-sub{font-family:'IM Fell English',Georgia,serif;font-size:18px;margin-top:3px;font-style:italic}.settings-trigger{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dotted transparent;cursor:pointer;padding:0 3px}.settings-trigger:hover,.settings-trigger:focus-visible{border-color:var(--accent);color:var(--accent)}.rule{border:0;border-top:1px solid var(--ink);margin:18px 0 14px}.chapter,.subject{font-family:'STIX Two Math','Cambria Math',serif;display:block;width:100%;text-align:center;color:var(--ink);border:0;background:transparent;cursor:pointer;appearance:none;outline-offset:3px}.chapter{font-size:29px;line-height:1.25}.subject{font-size:21px;margin:0 auto 9px}.chapter:hover,.subject:hover{color:var(--accent)}header .subrule{width:80px;border-top:1px solid var(--line);margin:12px auto 20px}section{margin:18px 0 0}h2{font-variant:small-caps;letter-spacing:.045em;font-size:21px;font-weight:normal;margin:0 0 10px;border-bottom:1px solid var(--line);padding-bottom:3px}h2 .roman{font-size:13px;font-variant:normal;letter-spacing:0;margin-right:9px;color:var(--muted)}.fields{display:grid;grid-template-columns:174px minmax(0,1fr);gap:7px 14px;align-items:baseline;padding:0 0 0 12px}.fields label{font-style:italic}.lineedit{min-width:0;width:100%;border:0;border-bottom:1px solid #b9ae9d;border-radius:0;background:transparent;font:inherit;color:inherit;padding:1px 17px 2px 3px;outline:none}.lineedit:hover,.lineedit:focus{background:var(--wash);border-bottom-color:var(--ink)}.lineedit:focus-visible{outline:1px dotted var(--accent);outline-offset:2px}select.lineedit{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23776655' stroke-width='1'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 3px center}input.lineedit{padding-right:4px;font-variant-numeric:tabular-nums}.row-note{color:var(--muted);font-size:12px;margin:8px 0 0 12px}.math{padding:3px 0 0 14px;min-height:34px;font-size:19px;overflow-x:auto}.math>div{margin:5px 0}.answer{margin:9px 0 0 14px;font-size:18px}.answer strong{font-weight:normal;border-bottom:1px solid var(--ink)}.status{font-size:12px;color:var(--muted);margin:11px 0 0 12px}.status.error{color:#943f31}.offline-box{margin:13px 0 0 12px;padding:12px 15px;border:1px solid var(--line);background:var(--wash);font-size:14px}.offline-box p{margin:0 0 8px}.offline-box input{display:block;max-width:100%;font:inherit}.offline-box[hidden]{display:none}.actions{margin:14px 0 0 12px}.smallbutton{border:0;background:transparent;border-bottom:1px dotted var(--line);color:var(--accent);cursor:pointer;font:italic 13px 'STIX Two Math',Georgia,serif;padding:2px}.smallbutton:hover{border-color:var(--ink)}.footer{border-top:1px solid var(--line);margin-top:30px;padding-top:9px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:15px}.folio{text-align:center;margin-top:17px;font-size:12px;color:var(--muted)}dialog{border:1px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:0 12px 50px #241c1466;width:min(440px,calc(100% - 30px));padding:25px 30px;font-family:inherit}dialog::backdrop{background:#251e17a0}dialog h2{margin-top:0}dialog p{font-size:14px;color:var(--muted)}dialog label{display:block;font-style:italic;margin-bottom:5px}.systems{border:1px solid var(--line);padding:8px 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}.systems legend{font-style:italic}.systems label{font-style:normal;display:flex;align-items:center;gap:7px;margin:0;cursor:pointer}.systems input{accent-color:var(--accent)}.dialog-actions{display:flex;justify-content:flex-end;gap:14px;margin-top:20px}.primary{background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:6px 16px;cursor:pointer;font:inherit}.secondary{background:transparent;border:1px solid var(--line);padding:6px 16px;cursor:pointer;font:inherit}
-@media(max-width:600px){.sheet{margin:0;padding:26px 23px 24px;min-height:100vh}.sheet:before{inset:7px}.brand{font-size:21px}.chapter{font-size:25px}.fields{grid-template-columns:115px minmax(0,1fr);gap:8px 9px;padding-left:0}.fields label{font-size:14px}.lineedit{font-size:15px}.math{padding-left:0;font-size:17px}.answer,.actions{margin-left:0}}@media print{body{background:white}.sheet{box-shadow:none;max-width:none;margin:0;min-height:0}.sheet:before{display:none}.actions{display:none}}
+:root{--paper:#f9f6ee;--ink:#29251f;--muted:#756b5d;--line:#b8aa92;--wash:#ede6d7;--accent:#795b3d}
+*{box-sizing:border-box}
+body{margin:0;background:#e5e0d4;color:var(--ink);font-family:'Fari Sans','Fira Sans',sans-serif;font-size:16px;line-height:1.4}
+.sheet{max-width:760px;min-height:96vh;margin:20px auto;padding:38px 58px 25px;background:var(--paper);box-shadow:0 2px 18px #33271618;position:relative}
+.sheet:before{content:"";position:absolute;inset:12px;border:1px solid #e2d9c8;pointer-events:none}
+header{text-align:center}
+.brand{font-family:'IM Fell English',Georgia,serif;text-transform:uppercase;letter-spacing:.15em;font-size:25px;line-height:1.1}
+.brand-sub{font-family:'IM Fell English',Georgia,serif;font-size:18px;margin-top:3px;font-style:italic}
+.settings-trigger{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dotted transparent;cursor:pointer;padding:0 3px}
+.settings-trigger:hover,.settings-trigger:focus-visible{border-color:var(--accent);color:var(--accent)}
+.rule{border:0;border-top:1px solid var(--ink);margin:18px 0 14px}
+.chapter,.subject{font-family:'Fari Sans','Fira Sans',sans-serif;display:block;width:100%;text-align:center;color:var(--ink);border:0;background:transparent;cursor:pointer;appearance:none;outline-offset:3px}
+.chapter{font-size:29px;line-height:1.25}
+.subject{font-size:21px;margin:0 auto 9px}
+.chapter:hover,.subject:hover{color:var(--accent)}
+header .subrule{width:80px;border-top:1px solid var(--line);margin:12px auto 20px}
+section{margin:18px 0 0}
+h2{font-variant:small-caps;letter-spacing:.045em;font-size:21px;font-weight:normal;margin:0 0 10px;border-bottom:1px solid var(--line);padding-bottom:3px}
+h2 .roman{font-size:13px;font-variant:normal;letter-spacing:0;margin-right:9px;color:var(--muted)}
+.fields{display:grid;grid-template-columns:174px minmax(0,1fr);gap:7px 14px;align-items:baseline;padding:0 0 0 12px}
+.fields label{font-style:italic}
+.lineedit{min-width:0;width:100%;border:0;border-bottom:1px solid #b9ae9d;border-radius:0;background:transparent;font:inherit;color:inherit;padding:1px 17px 2px 3px;outline:none}
+.lineedit:hover,.lineedit:focus{background:var(--wash);border-bottom-color:var(--ink)}
+.lineedit:focus-visible{outline:1px dotted var(--accent);outline-offset:2px}
+select.lineedit{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23776655' stroke-width='1'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 3px center}
+input.lineedit{padding-right:4px;font-variant-numeric:tabular-nums}
+.row-note{color:var(--muted);font-size:12px;margin:8px 0 0 12px}
+.math{padding:3px 0 0 14px;min-height:34px;font-size:19px;overflow-x:auto}
+.math>div{margin:5px 0}
+.answer{margin:9px 0 0 14px;font-size:18px}
+.answer strong{font-weight:600;border-bottom:1px solid var(--ink)}
+.status{font-size:12px;color:var(--muted);margin:11px 0 0 12px}
+.status.error{color:#943f31}
+.offline-box{margin:13px 0 0 12px;padding:12px 15px;border:1px solid var(--line);background:var(--wash);font-size:14px}
+.offline-box p{margin:0 0 8px}
+.offline-box input{display:block;max-width:100%;font:inherit}
+.offline-box[hidden]{display:none}
+.actions{margin:14px 0 0 12px}
+.smallbutton{border:0;background:transparent;border-bottom:1px dotted var(--line);color:var(--accent);cursor:pointer;font:italic 13px 'Fari Sans','Fira Sans',sans-serif;padding:2px}
+.smallbutton:hover{border-color:var(--ink)}
+.footer{border-top:1px solid var(--line);margin-top:30px;padding-top:9px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:15px}
+.folio{text-align:center;margin-top:17px;font-size:12px;color:var(--muted)}
+dialog{border:1px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:0 12px 50px #241c1466;width:min(440px,calc(100% - 30px));padding:25px 30px;font-family:inherit}
+dialog::backdrop{background:#251e17a0}
+dialog h2{margin-top:0}
+dialog p{font-size:14px;color:var(--muted)}
+dialog label{display:block;font-style:italic;margin-bottom:5px}
+.systems{border:1px solid var(--line);padding:8px 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.systems legend{font-style:italic}
+.systems label{font-style:normal;display:flex;align-items:center;gap:7px;margin:0;cursor:pointer}
+.systems input{accent-color:var(--accent)}
+.dialog-actions{display:flex;justify-content:flex-end;gap:14px;margin-top:20px}
+.primary{background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:6px 16px;cursor:pointer;font:inherit}
+.secondary{background:transparent;border:1px solid var(--line);padding:6px 16px;cursor:pointer;font:inherit}
+@media(max-width:600px){.sheet{margin:0;padding:26px 23px 24px;min-height:100vh}.sheet:before{inset:7px}.brand{font-size:21px}.chapter{font-size:25px}.fields{grid-template-columns:115px minmax(0,1fr);gap:8px 9px;padding-left:0}.fields label{font-size:14px}.lineedit{font-size:15px}.math{padding-left:0;font-size:17px}.answer,.actions{margin-left:0}}
+@media print{body{background:white}.sheet{box-shadow:none;max-width:none;margin:0;min-height:0}.sheet:before{display:none}.actions{display:none}}
 </style>
-<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'},startup:{typeset:false,ready:()=>{MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>window.dispatchEvent(new Event('mathjax-ready')))}}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']]
+  },
+  output: {
+    font: 'mathjax-fira',
+    mtextInheritFont: true
+  },
+  startup: {
+    typeset: false,
+    ready: () => {
+      MathJax.startup.defaultReady();
+      MathJax.startup.promise.then(() => window.dispatchEvent(new Event('mathjax-ready')));
+    }
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0-beta.7/tex-svg.js"></script>
 </head><body><main class="sheet"><header><div class="brand">DE WONDERE WERELD</div><div class="brand-sub"><button type="button" class="settings-trigger" id="openSettings" title="Instellingen voor eenhedenstelsel">Wetenschappelijke betrekkingen</button></div><hr class="rule"><select id="chapter" class="chapter" aria-label="Hoofdstuk"><option value="main">Grootheden en Eenheden</option><option value="empty"> </option></select><select id="subject" class="subject" aria-label="Onderwerp"><option value="main">Omzettingen</option><option value="empty"> </option></select><div class="subrule"></div></header>
 <section><h2><span class="roman">I.</span> Opgave</h2><div class="fields"><label for="category">Categorie</label><select class="lineedit" id="category"></select><label for="quantity">Grootheid</label><select class="lineedit" id="quantity"></select><label for="value">Waarde</label><input class="lineedit" id="value" type="text" inputmode="decimal" value="1" autocomplete="off"><label for="from">Referentie-eenheid</label><select class="lineedit" id="from"></select><label for="to">Conversie-eenheid</label><select class="lineedit" id="to"></select></div><p class="row-note" id="context"></p><p class="row-note">Alle eenhedenstelsels zijn standaard beschikbaar. Klik bovenaan op ‘Wetenschappelijke betrekkingen’ om de selectie te wijzigen.</p></section>
 <section><h2><span class="roman">II.</span> Berekening</h2><div id="calculation" class="math" aria-live="polite">De gegevens worden geladen…</div></section><section><h2><span class="roman">III.</span> Antwoord</h2><p class="answer" id="answer" aria-live="polite"></p><p class="status" id="status" role="status"></p><div class="offline-box" id="offlineBox" hidden><p><strong>Lokale CSV-bestanden openen</strong><br>Selecteer beide bestanden <em>eenheden.csv</em> en <em>grootheden.csv</em> tegelijk. Houd Ctrl ingedrukt om twee bestanden te selecteren. Je kunt ook de volledige map data kiezen.</p><label for="filePicker">CSV-bestanden kiezen (aanbevolen)</label><input id="filePicker" type="file" multiple><p id="folderMessage" role="status"></p><label for="folderPicker">Of kies de volledige map data</label><input id="folderPicker" type="file" webkitdirectory multiple></div><div class="actions"><button class="smallbutton" type="button" id="copyLink">Kopieer link naar deze omzetting ↗</button></div></section><footer class="footer"><span id="systemLabel">Wetenschappelijke betrekkingen</span><span>De Wondere Wereld</span></footer><div class="folio">— 1 —</div></main>
@@ -23,9 +100,243 @@ const bases={lengte:'m',massa:'kg',tijd:'s',elektrische_stroom:'A',thermodynamis
 function dimension(id,seen=new Set()){if(dimCache.has(id))return dimCache.get(id);if(seen.has(id)||!Q.has(id))throw Error('Onbekende of circulaire QSL: '+id);let next=new Set(seen);next.add(id);let result={};if(id in bases)result[id]=1;else{let s=(Q.get(id).QSL||'').split('=')[0].replace(/\{[^}]*\}/g,'').replace(/\[[^\]]*\]/g,'').replace(/\s/g,'');if(!s){if(id!=='aantal_entiteiten')throw Error('QSL ontbreekt voor '+id)}else{let terms=s.split('*');for(let term of terms){if(!term||term==='1')continue;let m=term.match(/^([A-Za-z_][\w]*)(?:\^(-?(?:\d+(?:\.\d+)?|\d+\/\d+)))?$/);if(!m)throw Error('Niet ondersteunde QSL: '+s);let p=m[2]?(m[2].includes('/')?Number(m[2].split('/')[0])/Number(m[2].split('/')[1]):Number(m[2])):1;let d=dimension(m[1],next);for(let k in d)result[k]=(result[k]||0)+p*d[k]}}}for(let k in result)if(Math.abs(result[k])<1e-10)delete result[k];dimCache.set(id,result);return result}
 function siSymbol(d){let pos=[],neg=[];for(let k of Object.keys(bases)){let p=d[k]||0;if(Math.abs(p)<1e-10)continue;let exponent=Math.abs(p),symbol=bases[k]+(Math.abs(exponent-1)<1e-10?'':String(exponent).replace('0.5','½').replace('1.5','1½').replace(/\./g,','));(p>0?pos:neg).push(symbol)}return(pos.join('·')||'1')+(neg.length?'/'+(neg.length>1?'('+neg.join('·')+')':neg.join('·')):'')}
 // Genereer SI-machten uit de werkelijk ingelezen SI-lengte-eenheden.
-// De factor van (cm)^2 is (10^-2)^2, niet 10^-2.
-function virtualUnits(q){if(!selectedSystems.has('si'))return [];let id=q.grootheid_id;if((id==='oppervlakte'||id==='volume')&&units.some(u=>u.grootheid_id===id&&u.referentiestelsel==='si'))return [];try{let d=dimension(id),keys=Object.keys(d),lengthPower=keys.length===1&&keys[0]==='lengte'&&Number.isInteger(d.lengte)&&d.lengte>=2&&d.lengte<=3;let result=[];if(lengthPower){let power=d.lengte;for(let base of units){if(base.grootheid_id!=='lengte'||base.referentiestelsel!=='si')continue;let f;try{f=unitFactor(base.eenheid_id)}catch{continue}let factor=Math.pow(f,power);if(!Number.isFinite(factor)||factor<=0)continue;let key='__si__'+id+'__'+base.eenheid_id;let v={eenheid_id:key,naam:base.naam+' tot de macht '+power,symbool:(base.symbool||'m')+(power===2?'²':'³'),grootheid_id:id,referentiestelsel:'si',factor,virtual:true};virtual.set(key,v);result.push(v)}return result}let key='__si__'+id,symbol=siSymbol(d);let v={eenheid_id:key,naam:'samengestelde SI-eenheid',symbool:symbol,grootheid_id:id,referentiestelsel:'si',factor:1,virtual:true};virtual.set(key,v);return [v]}catch{return []}}
-function unitFactor(id,seen=new Set()){if(id==='cubic_meter'&&!U.has(id)&&U.has('kubieke_meter'))id='kubieke_meter';if(virtual.has(id))return virtual.get(id).factor;if(resolved.has(id))return resolved.get(id);if(seen.has(id))throw Error('Kringverwijzing in USL: '+id);let u=U.get(id);if(!u)throw Error('Onbekende eenheid in USL: '+id);if(!u.USL){resolved.set(id,1);return 1}let next=new Set(seen);next.add(id);let s=u.USL.replace(/\s/g,''),tokens=s.match(/[A-Za-z_][A-Za-z_0-9]*(?:\[[^\]]*\])?(?:\^-?\d+)?|[*/]/g);if(!tokens||tokens.join('')!==s)throw Error('USL niet ondersteund: '+s);let total=1,operator=1,expectTerm=true;for(let token of tokens){if(token==='*'||token==='/'){if(expectTerm)throw Error('Ongeldige USL');operator=token==='*'?1:-1;expectTerm=true;continue}if(!expectTerm)throw Error('Ongeldige USL');let m=token.match(/^([A-Za-z_][\w]*)(?:\[([^\]]*)\])?(?:\^(-?\d+))?$/);if(!m)throw Error('Ongeldige USL-term');let p={};if(m[2])for(let item of m[2].split(',')){if(!item)continue;let pair=item.split('=');if(pair.length!==2)throw Error('Ongeldige USL-parameter');p[pair[0]]=pair[1]}let a=Number(p.a??1),b=Number(p.b??1),c=Number(p.c??0);if(!Number.isFinite(a)||!Number.isFinite(b)||!Number.isFinite(c)||b===0)throw Error('Ongeldige USL-factor');let exponent=Number(m[3]??1)*operator;total*=Math.pow(unitFactor(m[1],next)*(a/b)*Math.pow(10,c),exponent);expectTerm=false}if(expectTerm||!Number.isFinite(total)||total<=0)throw Error('Niet-berekenbare USL: '+s);resolved.set(id,total);return total}
+function virtualUnits(q){
+  if(!selectedSystems.has('si'))return [];
+  let id=q.grootheid_id;
+  if((id==='oppervlakte'||id==='volume')&&units.some(u=>u.grootheid_id===id&&u.referentiestelsel==='si'))return [];
+  try{
+    let d=dimension(id),keys=Object.keys(d),lengthPower=keys.length===1&&keys[0]==='lengte'&&Number.isInteger(d.lengte)&&d.lengte>=2&&d.lengte<=3;
+    let result=[];
+    if(lengthPower){
+      let power=d.lengte;
+      for(let base of units){
+        if(base.grootheid_id!=='lengte'||base.referentiestelsel!=='si')continue;
+        let f;
+        try{f=unitFactor(base.eenheid_id)}catch{continue}
+        let factor=Math.pow(f,power);
+        if(!Number.isFinite(factor)||factor<=0)continue;
+        let key='__si__'+id+'__'+base.eenheid_id;
+        let v={eenheid_id:key,naam:base.naam+' tot de macht '+power,symbool:(base.symbool||'m')+(power===2?'²':'³'),grootheid_id:id,referentiestelsel:'si',factor,virtual:true,baseId:base.eenheid_id,power};
+        virtual.set(key,v);
+        result.push(v);
+      }
+      return result;
+    }
+    let key='__si__'+id,symbol=siSymbol(d);
+    let v={eenheid_id:key,naam:'samengestelde SI-eenheid',symbool:symbol,grootheid_id:id,referentiestelsel:'si',factor:1,virtual:true};
+    virtual.set(key,v);
+    return [v];
+  }catch{return []}
+}
+
+// --- Hulpfuncties voor exacte breuken (BigInt) ---
+function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){let t=b;b=a%b;a=t}return a||1n}
+function makeFrac(n,d=1n){if(d===0n)throw Error('Deling door nul');if(d<0n){n=-n;d=-d}let g=gcd(n,d);return{n:n/g,d:d/g}}
+function mulFrac(f1,f2){return makeFrac(f1.n*f2.n,f1.d*f2.d)}
+function divFrac(f1,f2){return makeFrac(f1.n*f2.d,f1.d*f2.n)}
+function powFrac(f,exp){if(exp===0)return makeFrac(1n,1n);if(exp>0)return makeFrac(f.n**BigInt(exp),f.d**BigInt(exp));return makeFrac(f.d**BigInt(-exp),f.n**BigInt(-exp))}
+function decimalToFrac(str){let t=str.trim().replace(/\s/g,'');if(t.includes(',')&&t.includes('.'))t=t.replace(/\./g,'').replace(',','.');else t=t.replace(',','.');let m=t.match(/^([+-]?)(\d+)(?:\.(\d*))?(?:e([+-]?\d+))?$/i)||t.match(/^([+-]?)()\.(\d+)(?:e([+-]?\d+))?$/i);if(!m)throw Error('Voer een geldige numerieke waarde in.');let sign=m[1]==='-'?-1n:1n,intPart=m[2]||'0',decPart=m[3]||'',exp=Number(m[4]||0);let digits=BigInt(intPart+decPart)*sign;let scale=exp-decPart.length;if(scale>=0)return makeFrac(digits*(10n**BigInt(scale)),1n);return makeFrac(digits,10n**BigInt(-scale))}
+function fracToNumber(f){let neg=(f.n<0n)!==(f.d<0n);let n=f.n<0n?-f.n:f.n,d=f.d<0n?-f.d:f.d;let q=n/d,r=n%d;let val=Number(q)+Number(r)/Number(d);if(!Number.isFinite(val)){let sn=n.toString(),sd=d.toString();let shift=sn.length-sd.length;val=Number(sn.slice(0,15))/Number(sd.slice(0,15))*Math.pow(10,shift-(sn.slice(0,15).length-sd.slice(0,15).length))}return neg?-val:val}
+function texFrac(f){if(f.d===1n)return f.n.toString();let sign=f.n<0n?'-':'';let num=f.n<0n?-f.n:f.n;return `${sign}\\frac{${num.toString()}}{${f.d.toString()}}`}
+
+// Parseer een volledige USL-expressie in:
+// 1) exacte constante multiplier (a/b * 10^c)
+// 2) map van basis-eenheid-ID's naar hun exponent (bijv. brugse_roede[]*brugse_roede[] -> {brugse_roede: 2})
+function parseUslExpr(uslStr){
+  let s=(uslStr||'').replace(/\s/g,'');
+  if(!s)return {factor:makeFrac(1n,1n),terms:new Map()};
+  let tokens=s.match(/[A-Za-z_][A-Za-z_0-9]*(?:\[[^\]]*\])?(?:\^-?\d+)?|[*/]/g);
+  if(!tokens||tokens.join('')!==s)return null;
+  let factor=makeFrac(1n,1n),terms=new Map(),op=1,expectTerm=true;
+  for(let token of tokens){
+    if(token==='*'||token==='/'){if(expectTerm)return null;op=token==='*'?1:-1;expectTerm=true;continue}
+    if(!expectTerm)return null;
+    let m=token.match(/^([A-Za-z_][\w]*)(?:\[([^\]]*)\])?(?:\^(-?\d+))?$/);
+    if(!m)return null;
+    let p={};
+    if(m[2])for(let item of m[2].split(',')){if(!item)continue;let pair=item.split('=');if(pair.length!==2)return null;p[pair[0]]=pair[1]}
+    let fa=decimalToFrac(String(p.a??'1')),fb=decimalToFrac(String(p.b??'1')),c=Number(p.c??0);
+    if(!Number.isInteger(c))return null;
+    let fc=c>=0?makeFrac(10n**BigInt(c),1n):makeFrac(1n,10n**BigInt(-c));
+    let exp=Number(m[3]??1)*op;
+    let termFactor=powFrac(mulFrac(divFrac(fa,fb),fc),exp);
+    factor=mulFrac(factor,termFactor);
+    let targetId=m[1];
+    if(targetId==='cubic_meter'&&!U.has(targetId)&&U.has('kubieke_meter'))targetId='kubieke_meter';
+    let prevExp=terms.get(targetId)||0;
+    if(prevExp+exp===0)terms.delete(targetId);
+    else terms.set(targetId,prevExp+exp);
+    expectTerm=false;
+  }
+  if(expectTerm)return null;
+  return {factor,terms};
+}
+
+// Maak een unieke sleutel voor een samengestelde dimensie-toestand: Map(unitId -> exp)
+function stateKey(terms){
+  return [...terms.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([id,e])=>e===1?id:`${id}^${e}`).join('*')||'1';
+}
+
+// Formateer een samengestelde eenheid voor weergave in MathJax (bijv. "roede Brugge^2" of "dam^2")
+function stateTexSymbol(terms){
+  if(!terms.size)return '1';
+  let pos=[],neg=[];
+  for(let [id,exp] of terms.entries()){
+    let u=U.get(id)||virtual.get(id);
+    let sym=u?.symbool||id;
+    let absExp=Math.abs(exp);
+    let baseTex=texUnit(sym);
+    let part=absExp===1?baseTex:`${baseTex}^{${absExp}}`;
+    if(exp>0)pos.push(part);else neg.push(part);
+  }
+  let numStr=pos.length?pos.join(' \\cdot '):'1';
+  if(!neg.length)return numStr;
+  let denStr=neg.length>1?`(${neg.join(' \\cdot ')})`:neg[0];
+  return `\\frac{${numStr}}{${denStr}}`;
+}
+
+// Een enkele stap in de USL-graaf: vervang 1 eenheid uit 'terms' door haar USL-definitie (vooruit)
+// OF herken dat een sub-combinatie van 'terms' precies de USL-definitie van een eenheid U_k is (achteruit)
+function getNeighbors(state){
+  let neighbors=[];
+  // 1. Vooruit: expandeer elke eenheid in de huidige toestand volgens haar USL
+  for(let [id,exp] of state.terms.entries()){
+    let u=U.get(id);
+    if(!u||!u.USL)continue;
+    let parsed=parseUslExpr(u.USL);
+    if(!parsed)continue;
+    // Nieuwe toestand = (state.terms \ {id^exp}) * (parsed.terms)^exp
+    let nextTerms=new Map(state.terms);
+    nextTerms.delete(id);
+    for(let [tId,tExp] of parsed.terms.entries()){
+      let cur=nextTerms.get(tId)||0;
+      let updated=cur+tExp*exp;
+      if(updated===0)nextTerms.delete(tId);
+      else nextTerms.set(tId,updated);
+    }
+    let stepFactor=powFrac(parsed.factor,exp);
+    let fromUnitTex=exp===1?texUnit(u.symbool||id):`${texUnit(u.symbool||id)}^{${exp}}`;
+    let toUnitTex=stateTexSymbol(parsed.terms);
+    if(exp!==1&&parsed.terms.size>0){
+      // Toon de enkelvoudige definitie 1 u = ... én de machtsverheffing in de stap
+      let singleTex=`1\\,${texUnit(u.symbool||id)} = ${texFrac(parsed.factor)}\\,${toUnitTex}`;
+      let powTex=exp>1?`1\\,${fromUnitTex} = ${texFrac(stepFactor)}\\,${stateTexSymbol(new Map([...parsed.terms].map(([k,v])=>[k,v*exp])))}`:null;
+      neighbors.push({
+        nextTerms,
+        factor:stepFactor,
+        defTex:powTex?[singleTex,powTex]:[singleTex]
+      });
+    }else{
+      neighbors.push({
+        nextTerms,
+        factor:stepFactor,
+        defTex:[`1\\,${fromUnitTex} = ${texFrac(stepFactor)}\\,${toUnitTex}`]
+      });
+    }
+  }
+  return neighbors;
+}
+
+// Vind het pad tussen start-eenheid A en eind-eenheid B via bidirectionele BFS over exacte USL-definities
+function findConversionSteps(idA,idB){
+  if(idA===idB)return [];
+  let startTerms=new Map([[idA,1]]),endTerms=new Map([[idB,1]]);
+  // Als A of B een virtuele eenheid is (bijv. __si__oppervlakte__centimeter), start vanaf baseId^power
+  let uA=selectedUnit(idA),uB=selectedUnit(idB);
+  if(uA?.virtual&&uA.baseId&&uA.power)startTerms=new Map([[uA.baseId,uA.power]]);
+  if(uB?.virtual&&uB.baseId&&uB.power)endTerms=new Map([[uB.baseId,uB.power]]);
+
+  let startKey=stateKey(startTerms),endKey=stateKey(endTerms);
+  if(startKey===endKey)return [];
+
+  // BFS vanaf start (vooruit) en vanaf eind (vooruit naar gemeenschappelijke basis)
+  function bfsAll(initTerms){
+    let visited=new Map();
+    let queue=[{terms:initTerms,steps:[]}];
+    visited.set(stateKey(initTerms),[]);
+    let head=0;
+    while(head<queue.length&&head<500){
+      let cur=queue[head++];
+      for(let nb of getNeighbors(cur)){
+        let k=stateKey(nb.nextTerms);
+        if(!visited.has(k)){
+          let newSteps=[...cur.steps,{factor:nb.factor,defTex:nb.defTex,toTerms:nb.nextTerms,fromTerms:cur.terms}];
+          visited.set(k,newSteps);
+          queue.push({terms:nb.nextTerms,steps:newSteps});
+        }
+      }
+    }
+    return visited;
+  }
+
+  let mapA=bfsAll(startTerms);
+  let mapB=bfsAll(endTerms);
+
+  // Zoek de gemeenschappelijke tussentoestand met het kleinste totaal aantal stappen
+  let bestKey=null,bestLen=Infinity;
+  for(let [k,stepsA] of mapA.entries()){
+    if(mapB.has(k)){
+      let totalLen=stepsA.length+mapB.get(k).length;
+      if(totalLen<bestLen){
+        bestLen=totalLen;
+        bestKey=k;
+      }
+    }
+  }
+  if(!bestKey)return null;
+
+  let pathA=mapA.get(bestKey);
+  let pathB=mapB.get(bestKey);
+  let combined=[];
+
+  for(let st of pathA){
+    combined.push({factor:st.factor,defTex:st.defTex});
+  }
+  // Voor de terugweg van gemeenschappelijke toestand naar B keren we elke stap om
+  for(let i=pathB.length-1;i>=0;i--){
+    let st=pathB[i];
+    let invFactor=divFrac(makeFrac(1n,1n),st.factor);
+    let fromSym=stateTexSymbol(st.toTerms);
+    let toSym=stateTexSymbol(st.fromTerms);
+    // Toon zowel de originele USL-definitie (indien aanwezig) als de omgekeerde stap
+    combined.push({
+      factor:invFactor,
+      defTex:[...st.defTex,`1\\,${fromSym} = ${texFrac(invFactor)}\\,${toSym}`]
+    });
+  }
+  return combined;
+}
+
+function unitFactor(id,seen=new Set()){
+  if(id==='cubic_meter'&&!U.has(id)&&U.has('kubieke_meter'))id='kubieke_meter';
+  if(virtual.has(id))return virtual.get(id).factor;
+  if(resolved.has(id))return resolved.get(id);
+  if(seen.has(id))throw Error('Kringverwijzing in USL: '+id);
+  let u=U.get(id);
+  if(!u)throw Error('Onbekende eenheid in USL: '+id);
+  if(!u.USL){resolved.set(id,1);return 1}
+  let next=new Set(seen);next.add(id);
+  let s=u.USL.replace(/\s/g,''),tokens=s.match(/[A-Za-z_][A-Za-z_0-9]*(?:\[[^\]]*\])?(?:\^-?\d+)?|[*/]/g);
+  if(!tokens||tokens.join('')!==s)throw Error('USL niet ondersteund: '+s);
+  let total=1,operator=1,expectTerm=true;
+  for(let token of tokens){
+    if(token==='*'||token==='/'){if(expectTerm)throw Error('Ongeldige USL');operator=token==='*'?1:-1;expectTerm=true;continue}
+    if(!expectTerm)throw Error('Ongeldige USL');
+    let m=token.match(/^([A-Za-z_][\w]*)(?:\[([^\]]*)\])?(?:\^(-?\d+))?$/);
+    if(!m)throw Error('Ongeldige USL-term');
+    let p={};
+    if(m[2])for(let item of m[2].split(',')){if(!item)continue;let pair=item.split('=');if(pair.length!==2)throw Error('Ongeldige USL-parameter');p[pair[0]]=pair[1]}
+    let a=Number(p.a??1),b=Number(p.b??1),c=Number(p.c??0);
+    if(!Number.isFinite(a)||!Number.isFinite(b)||!Number.isFinite(c)||b===0)throw Error('Ongeldige USL-factor');
+    let exponent=Number(m[3]??1)*operator;
+    total*=Math.pow(unitFactor(m[1],next)*(a/b)*Math.pow(10,c),exponent);
+    expectTerm=false;
+  }
+  if(expectTerm||!Number.isFinite(total)||total<=0)throw Error('Niet-berekenbare USL: '+s);
+  resolved.set(id,total);
+  return total;
+}
+
 function available(q){let list=units.filter(u=>selectedSystems.has(u.referentiestelsel)&&related(u.grootheid_id,q.grootheid_id)&&u.eenheid_id!=='degree_celsius').filter(u=>{try{return Number.isFinite(unitFactor(u.eenheid_id))}catch{return false}});for(let v of virtualUnits(q))if(!list.some(u=>u.symbool===v.symbool&&Math.abs(unitFactor(u.eenheid_id)-v.factor)<Math.max(1e-30,v.factor*1e-12)))list.push(v);return list.sort((a,b)=>a.virtual?-1:b.virtual?1:coll.compare(a.naam,b.naam))}
 // Alle categorieen komen uit grootheden.csv, onafhankelijk van het gekozen stelsel.
 function refreshCategories(selected){let cats=[...new Set(quantities.map(q=>q.categorie||'overige'))];options($('category'),cats.map(c=>[c,c.replaceAll('_',' ')]),selected||$('category').value||'lengte');refreshQuantities()}
@@ -35,11 +346,77 @@ function selectedUnit(id){return U.get(id)||virtual.get(id)}
 function num(s){let t=s.trim().replace(/\s/g,'');if(t.includes(',')&&t.includes('.'))t=t.replace(/\./g,'').replace(',','.');else t=t.replace(',','.');if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(t))throw Error('Voer een geldige numerieke waarde in.');let n=Number(t);if(!Number.isFinite(n))throw Error('De waarde valt buiten het rekenbereik.');return n}
 function fmt(n){if(n===0)return '0';let a=Math.abs(n);return a>=1e10||a<1e-6?n.toExponential(7).replace('.',',').replace(/e\+?(\-?\d+)/,' · 10^$1'):Number(n.toPrecision(11)).toLocaleString('nl-BE',{maximumFractionDigits:12})}
 function texNumber(n){if(n===0)return '0';let s=Number(n.toPrecision(10)).toString();if(s.includes('e')){let [m,e]=s.split('e');return m+'\\cdot 10^{'+Number(e)+'}'}return s.replace('.', '{,}')}
-function texUnit(s){let t=String(s||'?');return '\\mathrm{'+t.replace(/[\\{}]/g,'').replace(/([_%])/g,'\\$1').replace(/²/g,'^{2}').replace(/³/g,'^{3}').replace(/·/g,'\\cdot ').replace(/ /g,'\\,')+'}'}
-function renderMath(lines){let el=$('calculation');el.replaceChildren();for(let line of lines){let div=document.createElement('div');div.textContent='\\('+line+'\\)';el.append(div)}if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([el]).catch(()=>{});else for(let child of el.children)child.textContent=child.textContent.replace(/\\\(|\\\)/g,'').replace(/\\mathrm\{([^{}]*)\}/g,'$1').replace(/\\times/g,'×').replace(/\\cdot/g,'·').replace(/\\boxed\{([^{}]*)\}/g,'$1').replace(/\\,/g,' ').replace(/\\/g,'')}
+function texUnit(s){let t=String(s||'?');return '\\text{'+t.replace(/[\\{}]/g,'').replace(/([_%])/g,'\\$1').replace(/²/g,'^{2}').replace(/³/g,'^{3}').replace(/·/g,'·').replace(/ /g,' ')+'}'}
+function renderMath(lines){let el=$('calculation');el.replaceChildren();for(let line of lines){let div=document.createElement('div');div.textContent='\\('+line+'\\)';el.append(div)}if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([el]).catch(()=>{});else for(let child of el.children)child.textContent=child.textContent.replace(/\\\(|\\\)/g,'').replace(/\\(?:text|mathrm)\{([^{}]*)\}/g,'$1').replace(/\\times/g,'×').replace(/\\cdot/g,'·').replace(/\\boxed\{([^{}]*)\}/g,'$1').replace(/\\,/g,' ').replace(/\\/g,'')}
 function link(){let url=new URL(location.href);for(let [k,v] of Object.entries({systems:[...selectedSystems].join(','),category:$('category').value,quantity:$('quantity').value,from:$('from').value,to:$('to').value,value:$('value').value})){if(v)url.searchParams.set(k,v);else url.searchParams.delete(k)}return url}
 function syncUrl(){if(!ready)return;history.replaceState(null,'',link().toString())}
-function calculate(){let q=Q.get($('quantity').value),a=selectedUnit($('from').value),b=selectedUnit($('to').value);$('context').textContent=q?.beschrijving||'';if(!q||!a||!b){$('calculation').textContent='Geen omzetting beschikbaar.';$('answer').textContent='';syncUrl();return}try{let v=num($('value').value),fa=unitFactor(a.eenheid_id),fb=unitFactor(b.eenheid_id),factor=fa/fb,result=v*factor;if(!Number.isFinite(result))throw Error('Het resultaat valt buiten het rekenbereik.');let x=texUnit(a.symbool),y=texUnit(b.symbool);renderMath([`1\\,${x} = ${texNumber(factor)}\\,${y}`,`${texNumber(v)}\\,${x} = ${texNumber(v)}\\times ${texNumber(factor)}\\,${y}`,`\\boxed{${texNumber(result)}\\,${y}}`]);$('answer').replaceChildren(document.createTextNode(`Een waarde van ${fmt(v)} ${a.symbool} komt overeen met `));let strong=document.createElement('strong');strong.textContent=`${fmt(result)} ${b.symbool}`;$('answer').append(strong,document.createTextNode('.'));$('status').textContent=(a.opmerking?.includes('reconstructie')||b.opmerking?.includes('reconstructie'))?'Let op: historische maten kunnen benaderingen zijn.':'';$('status').className='status'}catch(e){$('calculation').textContent='Berekening niet mogelijk.';$('answer').textContent='Controleer de gekozen eenheden en de ingevoerde waarde.';$('status').textContent=e.message;$('status').className='status error'}syncUrl()}
+
+function calculate(){
+  let q=Q.get($('quantity').value),a=selectedUnit($('from').value),b=selectedUnit($('to').value);
+  $('context').textContent=q?.beschrijving||'';
+  if(!q||!a||!b){$('calculation').textContent='Geen omzetting beschikbaar.';$('answer').textContent='';syncUrl();return}
+  try{
+    let v=num($('value').value);
+    let vFrac=decimalToFrac($('value').value);
+    let steps=findConversionSteps(a.eenheid_id,b.eenheid_id);
+    let x=texUnit(a.symbool),y=texUnit(b.symbool);
+
+    if(steps&&steps.length>0){
+      // 1. Verzamel unieke USL-definitieregels over alle tussenstappen
+      let defLines=[];
+      let seenDefs=new Set();
+      for(let st of steps){
+        for(let line of st.defTex){
+          if(!seenDefs.has(line)){seenDefs.add(line);defLines.push(line)}
+        }
+      }
+      // 2. Vermenigvuldig beginwaarde met elke stap-breuk
+      let totalFactor=steps.reduce((acc,st)=>mulFrac(acc,st.factor),makeFrac(1n,1n));
+      let exactResult=mulFrac(vFrac,totalFactor);
+      let result=fracToNumber(exactResult);
+      if(!Number.isFinite(result))throw Error('Het resultaat valt buiten het rekenbereik.');
+
+      let multChain=[texFrac(vFrac),...steps.map(st=>texFrac(st.factor))].join(' \\times ');
+      let lines=[
+        ...defLines,
+        `${texFrac(vFrac)}\\,${x} = ${multChain}\\,${y}`
+      ];
+      // Toon vereenvoudigde breuk als tussenstap voordat het decimaal getal verschijnt
+      if(exactResult.d!==1n){
+        lines.push(`= ${texFrac(exactResult)}\\,${y}`);
+      }
+      lines.push(`\\boxed{${texNumber(result)}\\,${y}}`);
+      renderMath(lines);
+
+      $('answer').replaceChildren(document.createTextNode(`Een waarde van ${fmt(v)} ${a.symbool} komt overeen met `));
+      let strong=document.createElement('strong');
+      strong.textContent=`${fmt(result)} ${b.symbool}`;
+      $('answer').append(strong,document.createTextNode('.'));
+    }else{
+      // Fallback voor overige USL-relaties
+      let fa=unitFactor(a.eenheid_id),fb=unitFactor(b.eenheid_id),factor=fa/fb,result=v*factor;
+      if(!Number.isFinite(result))throw Error('Het resultaat valt buiten het rekenbereik.');
+      renderMath([
+        `1\\,${x} = ${texNumber(factor)}\\,${y}`,
+        `${texNumber(v)}\\,${x} = ${texNumber(v)}\\times ${texNumber(factor)}\\,${y}`,
+        `\\boxed{${texNumber(result)}\\,${y}}`
+      ]);
+      $('answer').replaceChildren(document.createTextNode(`Een waarde van ${fmt(v)} ${a.symbool} komt overeen met `));
+      let strong=document.createElement('strong');
+      strong.textContent=`${fmt(result)} ${b.symbool}`;
+      $('answer').append(strong,document.createTextNode('.'));
+    }
+
+    $('status').textContent=(a.opmerking?.includes('reconstructie')||b.opmerking?.includes('reconstructie'))?'Let op: historische maten kunnen benaderingen zijn.':'';
+    $('status').className='status';
+  }catch(e){
+    $('calculation').textContent='Berekening niet mogelijk.';
+    $('answer').textContent='Controleer de gekozen eenheden en de ingevoerde waarde.';
+    $('status').textContent=e.message;
+    $('status').className='status error';
+  }
+  syncUrl();
+}
 function systemChoices(){return [...$('systems').querySelectorAll('input[type=checkbox]')]}
 function updateSystemLabel(){$('systemLabel').textContent='Eenhedenstelsels: '+[...selectedSystems].join(', ').replaceAll('_',' ')}
 function applySystems(systems){if(!systems.size){$('status').textContent='Selecteer minstens een eenhedenstelsel.';$('status').className='status error';return false}selectedSystems=new Set(systems);virtual.clear();updateSystemLabel();refreshCategories();return true}
