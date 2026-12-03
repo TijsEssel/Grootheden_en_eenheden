@@ -901,7 +901,7 @@ brugse_halve_stoop;Brugeste halve stoop;Brugeste halve stoop;brugse_stoop_vloeis
 brugse_kan;Brugse kan;Brugse kan;brugse_pot_vloeistof[];vloeistofvolume;Brugse_vrije;"Afgeleide of voorlopige reconstructie; historische verhouding verifiëren."
 brugse_pint_vloeistof;Brugse pint;Brugse pint;cubic_meter[a=5468,c=-7,exact=false];vloeistofvolume;Brugse_vrije;"Metrische reconstructie. Historische reconstructie; plaats en periode controleren."
 brugse_pot_vloeistof;Brugse pot;Brugse pot;brugse_pint_vloeistof[a=2];vloeistofvolume;Brugse_vrije;"Exact 2 pinten. Historische reconstructie; plaats en periode controleren."
-brugse_stoop_vloeistof;Brugste stoop;Brugste stoop;brugse_pint_vloeistof[a=4];vloeistofvolume;Brugse_vrije;"Exact 4 pinten. Historische reconstructie; plaats en periode controleren."
+brugse_stoop_vloeistof;Brugse stoop;Brugste stoop;brugse_pint_vloeistof[a=4];vloeistofvolume;Brugse_vrije;"Exact 4 pinten. Historische reconstructie; plaats en periode controleren."
 attoliter;attoliter;aL;liter[c=-18];volume;si_toegelaten;Decimale prefix op niet-SI-eenheid die voor gebruik met SI is toegelaten.
 centiliter;centiliter;cL;liter[c=-2];volume;si_toegelaten;
 decaliter;decaliter;daL;liter[c=1];volume;si_toegelaten;Decimale prefix op niet-SI-eenheid die voor gebruik met SI is toegelaten.
