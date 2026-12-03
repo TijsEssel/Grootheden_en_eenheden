@@ -1,5 +1,5 @@
 ﻿eenheid_id;naam;symbool;USL;grootheid_id;referentiestelsel;opmerking
-brugse_boterpond;Brugse Vrije boterpond;boterpond BV;kilogram[a=436449,c=-6,exact=false];boter_massa;Brugse_vrije;"Metrische reconstructie. Historische reconstructie; plaats en periode controleren."
+brugse_boterpond;Brugse boterpond;Brugse boterpond;kilogram[a=436449,c=-6,exact=false];boter_massa;Brugse_vrije;"Metrische reconstructie. Historische reconstructie; plaats en periode controleren."
 degree_celsius;graad Celsius;°C;;celsius_temperatuur;si;"Temperatuurschaal met offset: T in °C = T in K - 273,15; niet als zuivere schaalfactor in USL weer te geven."
 attopascal;attopascal;aPa;pascal[c=-18];druk;si;SI-prefix, exacte decimale verhouding.
 centipascal;centipascal;cPa;pascal[c=-2];druk;si;SI-prefix, exacte decimale verhouding.
@@ -290,7 +290,7 @@ yoctogray;yoctogray;yGy;gray[c=-24];geabsorbeerde_dosis;si;SI-prefix, exacte dec
 yottagray;yottagray;YGy;gray[c=24];geabsorbeerde_dosis;si;SI-prefix, exacte decimale verhouding.
 zeptogray;zeptogray;zGy;gray[c=-21];geabsorbeerde_dosis;si;SI-prefix, exacte decimale verhouding.
 zettagray;zettagray;ZGy;gray[c=21];geabsorbeerde_dosis;si;SI-prefix, exacte decimale verhouding.
-brugse_hoet_haver;Brugse Vrije hoet voor haver;hoet haver BV;cubic_meter[a=19856,c=-5,exact=false];haver_volume;Brugse_vrije;"Metrische reconstructie. Historische reconstructie; plaats en periode controleren."
+brugse_hoet_haver;Brugse haverhoet;Brugse haverhoet;cubic_meter[a=19856,c=-5,exact=false];haver_volume;Brugse_vrije;"Metrische reconstructie. Historische reconstructie; plaats en periode controleren."
 attomole;attomol;amol;mole[c=-18];hoeveelheid_stof;si;SI-prefix, exacte decimale verhouding.
 centimole;centimol;cmol;mole[c=-2];hoeveelheid_stof;si;SI-prefix, exacte decimale verhouding.
 decamole;decamol;damol;mole[c=1];hoeveelheid_stof;si;SI-prefix, exacte decimale verhouding.
@@ -366,12 +366,12 @@ yoctokatal;yoctokatal;ykat;katal[c=-24];katalytische_activiteit;si;SI-prefix, ex
 yottakatal;yottakatal;Ykat;katal[c=24];katalytische_activiteit;si;SI-prefix, exacte decimale verhouding.
 zeptokatal;zeptokatal;zkat;katal[c=-21];katalytische_activiteit;si;SI-prefix, exacte decimale verhouding.
 zettakatal;zettakatal;Zkat;katal[c=21];katalytische_activiteit;si;SI-prefix, exacte decimale verhouding.
-brugse_dubbele_hoet_koren;dubbele hoet koren;2 hoet Brugge;brugse_hoet_koren[a=2];koren_volume;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
-brugse_halve_hoet_koren;halve hoet koren;½ hoet Brugge;brugse_hoet_koren[b=2];koren_volume;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
-brugse_hoet_koren;Brugse Vrije hoet voor koren;hoet koren BV;cubic_meter[a=172,c=-3,exact=false];koren_volume;Brugse_vrije;"Metrische reconstructie. Historische reconstructie; plaats en periode controleren."
-brugse_maat_koren;maat koren;maat BV;brugse_hoet_koren[b=4];koren_volume;Brugse_vrije;"Exact 1/4 hoet. Historische reconstructie; plaats en periode controleren."
-brugse_spint_koren;spint koren;spint BV;brugse_hoet_koren[b=32];koren_volume;Brugse_vrije;"Exact 1/32 hoet. Historische reconstructie; plaats en periode controleren."
-brugse_vierendeel_koren;vierendeel koren;vierendeel BV;brugse_hoet_koren[b=16];koren_volume;Brugse_vrije;"Exact 1/16 hoet. Historische reconstructie; plaats en periode controleren."
+brugse_dubbele_hoet_koren;Brugse dubbele korenhoet;Brugse dubbele korenhoet;brugse_hoet_koren[a=2];koren_volume;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
+brugse_halve_hoet_koren;Brugse halve korenhoet;Brugse halve korenhoet;brugse_hoet_koren[b=2];koren_volume;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
+brugse_hoet_koren;Brugse korenhoet;Brugse korenhoet;cubic_meter[a=172,c=-3,exact=false];koren_volume;Brugse_vrije;"Metrische reconstructie. Historische reconstructie; plaats en periode controleren."
+brugse_maat_koren;Brugse korenmaat;Brugse korenmaat;brugse_hoet_koren[b=4];koren_volume;Brugse_vrije;"Exact 1/4 hoet. Historische reconstructie; plaats en periode controleren."
+brugse_spint_koren;Brugse korenspint;Brugse korenspint;brugse_hoet_koren[b=32];koren_volume;Brugse_vrije;"Exact 1/32 hoet. Historische reconstructie; plaats en periode controleren."
+brugse_vierendeel_koren;Brugse korenvierdeel;Brugse korenvierdeel;brugse_hoet_koren[b=16];koren_volume;Brugse_vrije;"Exact 1/16 hoet. Historische reconstructie; plaats en periode controleren."
 attonewton;attonewton;aN;newton[c=-18];kracht;si;SI-prefix, exacte decimale verhouding.
 centinewton;centinewton;cN;newton[c=-2];kracht;si;SI-prefix, exacte decimale verhouding.
 decanewton;decanewton;daN;newton[c=1];kracht;si;SI-prefix, exacte decimale verhouding.
@@ -465,14 +465,14 @@ survey_foot;US survey foot (historisch);ft US;meter[a=1200,b=3937];lengte;us_sur
 survey_furlong;US survey furlong;fur US;survey_chain[a=10];lengte;us_survey;
 survey_link;US survey link;li US;survey_chain[b=100];lengte;us_survey;
 survey_mile;US survey mile;mi US;survey_foot[a=5280];lengte;us_survey;
-brugse_duim;Brugse duim (reconstructie);duim Brugge;brugse_voet[b=12];lengte;Brugse_vrije;"Afgeleide of voorlopige reconstructie; historische verhouding verifiëren."
-brugse_el;Brugse Vrije el;el BV;meter[a=7,c=-1,exact=false];lengte;Brugse_vrije;"Metrische reconstructie. Historische reconstructie; plaats en periode controleren."
-brugse_halve_el;halve Brugse el;½ el Brugge;brugse_el[b=2];lengte;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
-brugse_halve_roede;halve Brugse roede;½ roede Brugge;brugse_roede[b=2];lengte;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
-brugse_kwart_el;kwart Brugse el;¼ el Brugge;brugse_el[b=4];lengte;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
-brugse_roede;Brugse Vrije roede;roede BV;brugse_voet[a=14];lengte;Brugse_vrije;"Exact 14 voeten. Historische reconstructie; plaats en periode controleren."
-brugse_taille;Brugse Vrije taille;taille BV;brugse_el[b=16];lengte;Brugse_vrije;"Exact 1/16 el. Historische reconstructie; plaats en periode controleren."
-brugse_voet;Brugse Vrije voet;voet BV;meter[a=2743,c=-4,exact=false];lengte;Brugse_vrije;"Metrische reconstructie. Historische reconstructie; plaats en periode controleren."
+brugse_duim;Brugse duim;Brugse duim;brugse_voet[b=12];lengte;Brugse_vrije;"Afgeleide of voorlopige reconstructie; historische verhouding verifiëren."
+brugse_el;Brugse el;Brugse el;meter[a=7,c=-1,exact=false];lengte;Brugse_vrije;"Metrische reconstructie. Historische reconstructie; plaats en periode controleren."
+brugse_halve_el;Brugse halve el;Brugse halve el;brugse_el[b=2];lengte;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
+brugse_halve_roede;Brugse halve roede;Brugse halve roede;brugse_roede[b=2];lengte;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
+brugse_kwart_el;Brugse kwartel;Brugse kwartel;brugse_el[b=4];lengte;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
+brugse_roede;Brugse Vrije roede;Brugse Vrije roede;brugse_voet[a=14];lengte;Brugse_vrije;"Exact 14 voeten. Historische reconstructie; plaats en periode controleren."
+brugse_taille;Brugse Vrije taille;Brugse Vrije taille;brugse_el[b=16];lengte;Brugse_vrije;"Exact 1/16 el. Historische reconstructie; plaats en periode controleren."
+brugse_voet;Brugse Vrije voet;Brugse Vrije voet;meter[a=2743,c=-4,exact=false];lengte;Brugse_vrije;"Metrische reconstructie. Historische reconstructie; plaats en periode controleren."
 astronomical_unit;astronomische eenheid;au;meter[a=149597870700];lengte;astronomie;
 light_minute;lichtminuut;lm light;light_second[a=60];lengte;astronomie;
 light_second;lichtseconde;ls;meter[a=299792458];lengte;astronomie;
@@ -655,11 +655,11 @@ troy_ounce;troy ounce;oz t;grain[a=480];massa;imperial;
 troy_pound;troy pound;lb t;troy_ounce[a=12];massa;imperial;
 short_hundredweight;short hundredweight;cwt US;pound_mass[a=100];massa;us_customary;
 short_ton;short ton;ton US;short_hundredweight[a=20];massa;us_customary;
-brugse_halve_pond;half Brugs pond;½ pond Brugge;brugse_pond[b=2];massa;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
-brugse_lood;Brugs lood (reconstructie);lood Brugge;brugse_pond[b=32];massa;Brugse_vrije;"Afgeleide of voorlopige reconstructie; historische verhouding verifiëren."
-brugse_ons;Brugs ons (reconstructie);ons Brugge;brugse_pond[b=16];massa;Brugse_vrije;"Afgeleide of voorlopige reconstructie; historische verhouding verifiëren."
-brugse_pond;Brugse Vrije pond;pond BV;kilogram[a=4639,c=-4,exact=false];massa;Brugse_vrije;"Metrische reconstructie. Historische reconstructie; plaats en periode controleren."
-brugse_quart_pond;kwart Brugs pond;¼ pond Brugge;brugse_pond[b=4];massa;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
+brugse_halve_pond;Brugse halfpond;Brugse halfpond;brugse_pond[b=2];massa;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
+brugse_lood;Brugs lood;Brugs lood;brugse_pond[b=32];massa;Brugse_vrije;"Afgeleide of voorlopige reconstructie; historische verhouding verifiëren."
+brugse_ons;Brugse ons;Brugse ons;brugse_pond[b=16];massa;Brugse_vrije;"Afgeleide of voorlopige reconstructie; historische verhouding verifiëren."
+brugse_pond;Brugse pond;Brugse pond;kilogram[a=4639,c=-4,exact=false];massa;Brugse_vrije;"Metrische reconstructie. Historische reconstructie; plaats en periode controleren."
+brugse_quart_pond;Brugse kwartpond;Brugse kwartpond;brugse_pond[b=4];massa;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
 are;are;a;decameter[]^2;oppervlakte;si_toegelaten;
 hectare;hectare;ha;are[a=100];oppervlakte;si_toegelaten;
 acre;acre;ac;furlong[]*chain[];oppervlakte;imperial;
@@ -677,12 +677,12 @@ square_yard;square yard;yd²;yard[]*yard[];oppervlakte;imperial;
 township;survey township;township;square_mile[a=36];oppervlakte;imperial;
 square_survey_foot;square US survey foot;ft² US;survey_foot[]*survey_foot[];oppervlakte;us_survey;
 survey_acre;US survey acre;ac US;survey_furlong[]*survey_chain[];oppervlakte;us_survey;
-brugse_gemet;Brugs gemet;gemet Brugge;brugse_lijn[a=3];oppervlakte;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
-brugse_half_gemet;half Brugs gemet;½ gemet Brugge;brugse_gemet[b=2];oppervlakte;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
-brugse_kwart_gemet;kwart Brugs gemet;¼ gemet Brugge;brugse_gemet[b=4];oppervlakte;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
-brugse_lijn;Brugse lijn (landmaat);lijn Brugge;brugse_vierkante_roede[a=100];oppervlakte;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
-brugse_vierkante_roede;Brugse vierkante roede;roede² Brugge;brugse_roede[]*brugse_roede[];oppervlakte;Brugse_vrije;"Brugse landmaat; circa 14,75 m² volgens historische landmatentabel."
-brugse_vierkante_voet;Brugse vierkante voet;voet² Brugge;brugse_voet[]*brugse_voet[];oppervlakte;Brugse_vrije;"Afgeleide of voorlopige reconstructie; historische verhouding verifiëren."
+brugse_gemet;Brugs gemet;Brugs gemet;brugse_lijn[a=3];oppervlakte;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
+brugse_half_gemet;Brugs halfgemet;Brugs halfgemet;brugse_gemet[b=2];oppervlakte;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
+brugse_kwart_gemet;Brugs kwartgemet;Brugs kwartgemet;brugse_gemet[b=4];oppervlakte;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
+brugse_lijn;Brugse lijn;Brugse lijn;brugse_vierkante_roede[a=100];oppervlakte;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
+brugse_vierkante_roede;Brugse vierkante roede;Brugse vierkante roede;brugse_roede[]*brugse_roede[];oppervlakte;Brugse_vrije;"Brugse landmaat; circa 14,75 m² volgens historische landmatentabel."
+brugse_vierkante_voet;Brugse vierkante voet;Brugse vierkante voet;brugse_voet[]*brugse_voet[];oppervlakte;Brugse_vrije;"Afgeleide of voorlopige reconstructie; historische verhouding verifiëren."
 vierkante_quectometer;vierkante quectometer;qm²;meter[c=-30]^2;oppervlakte;si;"Afgeleid uit SI-lengtemaat; exacte verhouding."
 vierkante_rontometer;vierkante rontometer;rm²;meter[c=-27]^2;oppervlakte;si;"Afgeleid uit SI-lengtemaat; exacte verhouding."
 vierkante_yoctometer;vierkante yoctometer;ym²;meter[c=-24]^2;oppervlakte;si;"Afgeleid uit SI-lengtemaat; exacte verhouding."
@@ -896,12 +896,12 @@ arcsecond;boogseconde;″;arcminute[b=60];vlakke_hoek;niet_si;
 degree_angle;booggraad;°;radian[a=3141592653589793,b=180000000000000000,exact=false];vlakke_hoek;niet_si;
 gradian;gon;gon;turn[b=400];vlakke_hoek;niet_si;
 turn;omwenteling;turn;degree_angle[a=360];vlakke_hoek;niet_si;
-brugse_halve_pint;halve Brugse pint;½ pint Brugge;brugse_pint_vloeistof[b=2];vloeistofvolume;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
-brugse_halve_stoop;halve Brugse stoop;½ stoop Brugge;brugse_stoop_vloeistof[b=2];vloeistofvolume;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
-brugse_kan;Brugse kan (voorlopige gelijkstelling);kan Brugge;brugse_pot_vloeistof[];vloeistofvolume;Brugse_vrije;"Afgeleide of voorlopige reconstructie; historische verhouding verifiëren."
-brugse_pint_vloeistof;Brugse Vrije pint;pint BV;cubic_meter[a=5468,c=-7,exact=false];vloeistofvolume;Brugse_vrije;"Metrische reconstructie. Historische reconstructie; plaats en periode controleren."
-brugse_pot_vloeistof;Brugse Vrije pot;pot BV;brugse_pint_vloeistof[a=2];vloeistofvolume;Brugse_vrije;"Exact 2 pinten. Historische reconstructie; plaats en periode controleren."
-brugse_stoop_vloeistof;Brugse Vrije stoop;stoop BV;brugse_pint_vloeistof[a=4];vloeistofvolume;Brugse_vrije;"Exact 4 pinten. Historische reconstructie; plaats en periode controleren."
+brugse_halve_pint;Brugse halve pint;Brugse halve pint;brugse_pint_vloeistof[b=2];vloeistofvolume;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
+brugse_halve_stoop;Brugeste halve stoop;Brugeste halve stoop;brugse_stoop_vloeistof[b=2];vloeistofvolume;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
+brugse_kan;Brugse kan;Brugse kan;brugse_pot_vloeistof[];vloeistofvolume;Brugse_vrije;"Afgeleide of voorlopige reconstructie; historische verhouding verifiëren."
+brugse_pint_vloeistof;Brugse pint;Brugse pint;cubic_meter[a=5468,c=-7,exact=false];vloeistofvolume;Brugse_vrije;"Metrische reconstructie. Historische reconstructie; plaats en periode controleren."
+brugse_pot_vloeistof;Brugse pot;Brugse pot;brugse_pint_vloeistof[a=2];vloeistofvolume;Brugse_vrije;"Exact 2 pinten. Historische reconstructie; plaats en periode controleren."
+brugse_stoop_vloeistof;Brugste stoop;Brugste stoop;brugse_pint_vloeistof[a=4];vloeistofvolume;Brugse_vrije;"Exact 4 pinten. Historische reconstructie; plaats en periode controleren."
 attoliter;attoliter;aL;liter[c=-18];volume;si_toegelaten;Decimale prefix op niet-SI-eenheid die voor gebruik met SI is toegelaten.
 centiliter;centiliter;cL;liter[c=-2];volume;si_toegelaten;
 decaliter;decaliter;daL;liter[c=1];volume;si_toegelaten;Decimale prefix op niet-SI-eenheid die voor gebruik met SI is toegelaten.
@@ -973,7 +973,7 @@ us_pint;US liquid pint;pt US;us_quart[b=2];volume;us_customary;
 us_quart;US liquid quart;qt US;us_gallon[b=4];volume;us_customary;
 us_tablespoon;US tablespoon;tbsp US;us_fluid_ounce[b=2];volume;us_customary;
 us_teaspoon;US teaspoon;tsp US;us_tablespoon[b=3];volume;us_customary;
-brugse_kubieke_voet;Brugse kubieke voet;voet³ Brugge;brugse_voet[]*brugse_voet[]*brugse_voet[];volume;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
+brugse_kubieke_voet;Brugse kubieke voet;Brugse kubieke voet;brugse_voet[]*brugse_voet[]*brugse_voet[];volume;Brugse_vrije;"Afgeleide land- of handelsmaat; lokale toepassing controleren."
 kubieke_quectometer;kubieke quectometer;qm³;meter[c=-30]^3;volume;si;"Afgeleid uit SI-lengtemaat; exacte verhouding."
 kubieke_rontometer;kubieke rontometer;rm³;meter[c=-27]^3;volume;si;"Afgeleid uit SI-lengtemaat; exacte verhouding."
 kubieke_yoctometer;kubieke yoctometer;ym³;meter[c=-24]^3;volume;si;"Afgeleid uit SI-lengtemaat; exacte verhouding."
