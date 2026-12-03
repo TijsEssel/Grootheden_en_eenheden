@@ -1,4 +1,4 @@
-﻿grootheid_id;naam;symbool;QSL;categorie;beschrijving
+﻿²;naam;symbool;QSL;categorie;beschrijving
 geluidsdruk;geluidsdruk;p_g;druk;akoestiek_en_trillingen;Afwijking van de statische omgevingsdruk veroorzaakt door een geluidsgolf.
 geluidsintensiteit;geluidsintensiteit;I_g;vermogen*oppervlakte^-1;akoestiek_en_trillingen;Akoestisch vermogen door een oppervlakte-eenheid loodrecht op de voortplantingsrichting.
 geluidsvermogen;geluidsvermogen;P_g;vermogen;akoestiek_en_trillingen;Totale akoestische energie uitgezonden door een geluidsbron per tijdseenheid.
@@ -61,14 +61,6 @@ katalytische_activiteit;katalytische activiteit;z;hoeveelheid_stof*tijd^-1;fysis
 ruimtehoek;ruimtehoek;;vaste_hoek;hoeken;Erft semantiek en eenheidsstructuren via SL_code.
 vaste_hoek;vaste hoek;Omega;oppervlakte*straal^-2;hoeken;
 vlakke_hoek;vlakke hoek;alpha;booglengte*straal^-1;hoeken;
-hoekverplaatsing;hoekverplaatsing;theta;vlakke_hoek;hoeken;Verandering van de rotatiehoek van een star lichaam of puntmassa.
-richtingshoek;richtingshoek;phi;vlakke_hoek;hoeken;Hoek die een vector of lijn maakt ten opzichte van een referentie-as.
-afbuigingshoek;afbuigingshoek;delta;vlakke_hoek;hoeken;Hoek waarover een straal, deeltje of constructie wordt afgebogen.
-torsiehoek;wringingshoek;phi_t;vlakke_hoek;hoeken;Relatieve hoekverdraaiing tussen twee doorsneden van een getordeerde as.
-tophoek;tophoek;alpha_t;vlakke_hoek;hoeken;Hoek aan de top van een driehoek, kegel of prisma.
-polarhoek;poolhoek;theta;vlakke_hoek;hoeken;Hoekcoördinaat in pool- of bolcoördinaten ten opzichte van de poolas.
-azimuthoek;azimuthoek;phi;vlakke_hoek;hoeken;Horizontale hoek gemeten in het referentievlak vanaf een nulrichting.
-elevatiehoek;elevatiehoek;el;vlakke_hoek;hoeken;Verticale hoek omhoog vanaf het horizontale referentievlak.
 helling_lijn;richtingscoëfficiënt;m_rc;lengte*lengte^-1;hoeken;Helling van een rechte lijn gedefinieerd als verticale verandering gedeeld door horizontale verandering.
 excentriciteit;excentriciteit;e_exc;lengte*lengte^-1;hoeken;Maat voor de afwijking van een kegelsnede ten opzichte van een zuivere cirkel.
 kromming;kromming;kappa;kromtestraal^-1;hoeken;Maat voor hoe sterk een kromme afwijkt van een rechte lijn op een bepaald punt.
