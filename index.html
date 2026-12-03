@@ -35,7 +35,9 @@ select.lineedit{cursor:pointer;appearance:none;background-image:url("data:image/
 input.lineedit{padding-right:4px;font-variant-numeric:tabular-nums}
 .row-note{color:var(--muted);font-size:12px;margin:8px 0 0 12px}
 .math{padding:3px 0 0 14px;min-height:34px;font-size:19px;overflow-x:auto}
-.math>div{margin:5px 0}
+.math>div{margin:5px 0;max-width:100%}
+.math>div.defs{font-size:16px;color:#4a4338}
+.math mjx-container{max-width:100% !important}
 .answer{margin:9px 0 0 14px;font-size:18px}
 .answer strong{font-weight:600;border-bottom:1px solid var(--ink)}
 .status{font-size:12px;color:var(--muted);margin:11px 0 0 12px}
@@ -69,8 +71,8 @@ window.MathJax = {
   tex: {
     inlineMath: [['\\(', '\\)']]
   },
-  output: {
-    font: 'mathjax-fira',
+  svg: {
+    fontCache: 'global',
     mtextInheritFont: true
   },
   startup: {
@@ -82,7 +84,7 @@ window.MathJax = {
   }
 };
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0-beta.7/tex-svg.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head><body><main class="sheet"><header><div class="brand">DE WONDERE WERELD</div><div class="brand-sub"><button type="button" class="settings-trigger" id="openSettings" title="Instellingen voor eenhedenstelsel">Wetenschappelijke betrekkingen</button></div><hr class="rule"><select id="chapter" class="chapter" aria-label="Hoofdstuk"><option value="main">Grootheden en Eenheden</option><option value="empty"> </option></select><select id="subject" class="subject" aria-label="Onderwerp"><option value="main">Omzettingen</option><option value="empty"> </option></select><div class="subrule"></div></header>
 <section><h2><span class="roman">I.</span> Opgave</h2><div class="fields"><label for="category">Categorie</label><select class="lineedit" id="category"></select><label for="quantity">Grootheid</label><select class="lineedit" id="quantity"></select><label for="value">Waarde</label><input class="lineedit" id="value" type="text" inputmode="decimal" value="1" autocomplete="off"><label for="from">Referentie-eenheid</label><select class="lineedit" id="from"></select><label for="to">Conversie-eenheid</label><select class="lineedit" id="to"></select></div><p class="row-note" id="context"></p><p class="row-note">Alle eenhedenstelsels zijn standaard beschikbaar. Klik bovenaan op ‘Wetenschappelijke betrekkingen’ om de selectie te wijzigen.</p></section>
 <section><h2><span class="roman">II.</span> Berekening</h2><div id="calculation" class="math" aria-live="polite">De gegevens worden geladen…</div></section><section><h2><span class="roman">III.</span> Antwoord</h2><p class="answer" id="answer" aria-live="polite"></p><p class="status" id="status" role="status"></p><div class="offline-box" id="offlineBox" hidden><p><strong>Lokale CSV-bestanden openen</strong><br>Selecteer beide bestanden <em>eenheden.csv</em> en <em>grootheden.csv</em> tegelijk. Houd Ctrl ingedrukt om twee bestanden te selecteren. Je kunt ook de volledige map data kiezen.</p><label for="filePicker">CSV-bestanden kiezen (aanbevolen)</label><input id="filePicker" type="file" multiple><p id="folderMessage" role="status"></p><label for="folderPicker">Of kies de volledige map data</label><input id="folderPicker" type="file" webkitdirectory multiple></div><div class="actions"><button class="smallbutton" type="button" id="copyLink">Kopieer link naar deze omzetting ↗</button></div></section><footer class="footer"><span id="systemLabel">Wetenschappelijke betrekkingen</span><span>De Wondere Wereld</span></footer><div class="folio">— 1 —</div></main>
@@ -95,11 +97,11 @@ function csv(text){text=text.replace(/^\uFEFF/,'');let rows=[],row=[],cell='',qu
 function options(el,items,selected){el.replaceChildren();for(let [id,label] of items){let o=document.createElement('option');o.value=id;o.textContent=label;el.append(o)}if(items.some(([id])=>id===selected))el.value=selected}
 function semanticRoot(id){let seen=new Set();while(Q.has(id)&&!seen.has(id)){seen.add(id);let expr=Q.get(id).QSL||'';if(!/^[A-Za-z_][\w]*$/.test(expr)||!Q.has(expr))break;id=expr}return id}
 function related(a,b){return semanticRoot(a)===semanticRoot(b)}
-// Parseer QSL als een dimensievector met SI-basiseenheden. Specialisaties erven de dimensie.
+
 const bases={lengte:'m',massa:'kg',tijd:'s',elektrische_stroom:'A',thermodynamische_temperatuur:'K',hoeveelheid_stof:'mol',lichtsterkte:'cd'};
 function dimension(id,seen=new Set()){if(dimCache.has(id))return dimCache.get(id);if(seen.has(id)||!Q.has(id))throw Error('Onbekende of circulaire QSL: '+id);let next=new Set(seen);next.add(id);let result={};if(id in bases)result[id]=1;else{let s=(Q.get(id).QSL||'').split('=')[0].replace(/\{[^}]*\}/g,'').replace(/\[[^\]]*\]/g,'').replace(/\s/g,'');if(!s){if(id!=='aantal_entiteiten')throw Error('QSL ontbreekt voor '+id)}else{let terms=s.split('*');for(let term of terms){if(!term||term==='1')continue;let m=term.match(/^([A-Za-z_][\w]*)(?:\^(-?(?:\d+(?:\.\d+)?|\d+\/\d+)))?$/);if(!m)throw Error('Niet ondersteunde QSL: '+s);let p=m[2]?(m[2].includes('/')?Number(m[2].split('/')[0])/Number(m[2].split('/')[1]):Number(m[2])):1;let d=dimension(m[1],next);for(let k in d)result[k]=(result[k]||0)+p*d[k]}}}for(let k in result)if(Math.abs(result[k])<1e-10)delete result[k];dimCache.set(id,result);return result}
 function siSymbol(d){let pos=[],neg=[];for(let k of Object.keys(bases)){let p=d[k]||0;if(Math.abs(p)<1e-10)continue;let exponent=Math.abs(p),symbol=bases[k]+(Math.abs(exponent-1)<1e-10?'':String(exponent).replace('0.5','½').replace('1.5','1½').replace(/\./g,','));(p>0?pos:neg).push(symbol)}return(pos.join('·')||'1')+(neg.length?'/'+(neg.length>1?'('+neg.join('·')+')':neg.join('·')):'')}
-// Genereer SI-machten uit de werkelijk ingelezen SI-lengte-eenheden.
+
 function virtualUnits(q){
   if(!selectedSystems.has('si'))return [];
   let id=q.grootheid_id;
@@ -138,16 +140,83 @@ function powFrac(f,exp){if(exp===0)return makeFrac(1n,1n);if(exp>0)return makeFr
 function decimalToFrac(str){let t=str.trim().replace(/\s/g,'');if(t.includes(',')&&t.includes('.'))t=t.replace(/\./g,'').replace(',','.');else t=t.replace(',','.');let m=t.match(/^([+-]?)(\d+)(?:\.(\d*))?(?:e([+-]?\d+))?$/i)||t.match(/^([+-]?)()\.(\d+)(?:e([+-]?\d+))?$/i);if(!m)throw Error('Voer een geldige numerieke waarde in.');let sign=m[1]==='-'?-1n:1n,intPart=m[2]||'0',decPart=m[3]||'',exp=Number(m[4]||0);let digits=BigInt(intPart+decPart)*sign;let scale=exp-decPart.length;if(scale>=0)return makeFrac(digits*(10n**BigInt(scale)),1n);return makeFrac(digits,10n**BigInt(-scale))}
 function fracToNumber(f){let neg=(f.n<0n)!==(f.d<0n);let n=f.n<0n?-f.n:f.n,d=f.d<0n?-f.d:f.d;let q=n/d,r=n%d;let val=Number(q)+Number(r)/Number(d);if(!Number.isFinite(val)){let sn=n.toString(),sd=d.toString();let shift=sn.length-sd.length;val=Number(sn.slice(0,15))/Number(sd.slice(0,15))*Math.pow(10,shift-(sn.slice(0,15).length-sd.slice(0,15).length))}return neg?-val:val}
 function texFrac(f){if(f.d===1n)return f.n.toString();let sign=f.n<0n?'-':'';let num=f.n<0n?-f.n:f.n;return `${sign}\\frac{${num.toString()}}{${f.d.toString()}}`}
+function texNumber(n){if(n===0)return '0';let s=Number(n.toPrecision(10)).toString();if(s.includes('e')){let [m,e]=s.split('e');return m+'\\cdot 10^{'+Number(e)+'}'}return s.replace('.', '{,}')}
+function texSci(n){
+  if(n===0)return '0';
+  let abs=Math.abs(n);
+  let exp=Math.floor(Math.log10(abs));
+  let mant=n/Math.pow(10,exp);
+  let mantRounded=Number(mant.toPrecision(10));
+  if(Math.abs(mantRounded)>=10){mantRounded/=10;exp+=1}
+  let mantStr=mantRounded.toString().replace('.', '{,}');
+  if(exp===0)return mantStr;
+  if(mantRounded===1)return `10^{${exp}}`;
+  if(mantRounded===-1)return `-10^{${exp}}`;
+  return `${mantStr} \\cdot 10^{${exp}}`;
+}
 
-// Parseer een volledige USL-expressie in:
-// 1) exacte constante multiplier (a/b * 10^c)
-// 2) map van basis-eenheid-ID's naar hun exponent (bijv. brugse_roede[]*brugse_roede[] -> {brugse_roede: 2})
+// Enkelvoud vs. meervoud (ondersteunt optionele kolom symbool_meervoud in eenheden.csv)
+function unitDisplaySymbol(u,amount=1){
+  if(!u)return '?';
+  let absVal=Math.abs(Number(amount));
+  let isPlural=Number.isFinite(absVal)&&absVal>1;
+  if(isPlural&&u.symbool_meervoud)return u.symbool_meervoud;
+  return u.symbool||u.eenheid_id||'?';
+}
+
+// Typografisch nette weergave van een eenheidssymbool (ook met machten zoals 'roede Brugge' -> roede² Brugge)
+function formatUnitWithPower(sym,power=1){
+  let s=String(sym||'?');
+  if(power===1)return s;
+  let sup=power===2?'²':power===3?'³':'^'+power;
+  if(/[²³]/.test(s))return s;
+  let spaceIdx=s.indexOf(' ');
+  if(spaceIdx>0){
+    return s.slice(0,spaceIdx)+sup+s.slice(spaceIdx);
+  }
+  return s+sup;
+}
+
+function texUnit(s){
+  let t=String(s||'?').replace(/[\\{}]/g,'').replace(/([_%])/g,'\\$1');
+  let parts=t.split(/(²|³|\^-?\d+)/);
+  return parts.map(p=>{
+    if(p==='²')return '^{2}';
+    if(p==='³')return '^{3}';
+    if(/^\^-?\d+$/.test(p))return '^{'+p.slice(1)+'}';
+    if(!p)return '';
+    return '\\text{'+p+'}';
+  }).join('');
+}
+
+function sigFigsOfStr(str){
+  let t=String(str??'').trim().replace(/\s/g,'');
+  if(!t)return Infinity;
+  t=t.replace(/^[+-]/,'').split(/e/i)[0];
+  let hasDec=t.includes(',')||t.includes('.');
+  if(!hasDec)return Infinity;
+  if(t.includes(',')&&t.includes('.'))t=t.replace(/\./g,'').replace(',','.');
+  else t=t.replace(',','.');
+  let digits=t.replace('.','').replace(/^0+/,'');
+  return digits.length||1;
+}
+
+function sigFigsOfParam(str){
+  let t=String(str??'').trim().replace(/\s/g,'');
+  if(!t)return Infinity;
+  t=t.replace(/^[+-]/,'').split(/e/i)[0].replace(',','.');
+  let digits=t.replace('.','').replace(/^0+/,'');
+  if(!t.includes('.'))digits=digits.replace(/0+$/,'');
+  return digits.length||1;
+}
+
 function parseUslExpr(uslStr){
   let s=(uslStr||'').replace(/\s/g,'');
-  if(!s)return {factor:makeFrac(1n,1n),terms:new Map()};
+  if(!s)return {factor:makeFrac(1n,1n),terms:new Map(),exact:true,hasExplicitC:false,sigFigs:Infinity};
   let tokens=s.match(/[A-Za-z_][A-Za-z_0-9]*(?:\[[^\]]*\])?(?:\^-?\d+)?|[*/]/g);
   if(!tokens||tokens.join('')!==s)return null;
-  let factor=makeFrac(1n,1n),terms=new Map(),op=1,expectTerm=true;
+  let factor=makeFrac(1n,1n),terms=new Map(),op=1,expectTerm=true,exact=true;
+  let hasExplicitC=false,minSigFigs=Infinity;
   for(let token of tokens){
     if(token==='*'||token==='/'){if(expectTerm)return null;op=token==='*'?1:-1;expectTerm=true;continue}
     if(!expectTerm)return null;
@@ -155,8 +224,15 @@ function parseUslExpr(uslStr){
     if(!m)return null;
     let p={};
     if(m[2])for(let item of m[2].split(',')){if(!item)continue;let pair=item.split('=');if(pair.length!==2)return null;p[pair[0]]=pair[1]}
+    let stepExact=!(p.exact&&p.exact.toLowerCase()==='false');
+    if(!stepExact)exact=false;
+    if(p.c!==undefined&&p.c!=='')hasExplicitC=true;
     let fa=decimalToFrac(String(p.a??'1')),fb=decimalToFrac(String(p.b??'1')),c=Number(p.c??0);
     if(!Number.isInteger(c))return null;
+    if(!stepExact){
+      if(p.a!==undefined)minSigFigs=Math.min(minSigFigs,sigFigsOfParam(p.a));
+      if(p.b!==undefined)minSigFigs=Math.min(minSigFigs,sigFigsOfParam(p.b));
+    }
     let fc=c>=0?makeFrac(10n**BigInt(c),1n):makeFrac(1n,10n**BigInt(-c));
     let exp=Number(m[3]??1)*op;
     let termFactor=powFrac(mulFrac(divFrac(fa,fb),fc),exp);
@@ -169,24 +245,42 @@ function parseUslExpr(uslStr){
     expectTerm=false;
   }
   if(expectTerm)return null;
-  return {factor,terms};
+  return {factor,terms,exact,hasExplicitC,sigFigs:minSigFigs};
 }
 
-// Maak een unieke sleutel voor een samengestelde dimensie-toestand: Map(unitId -> exp)
 function stateKey(terms){
   return [...terms.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([id,e])=>e===1?id:`${id}^${e}`).join('*')||'1';
 }
 
-// Formateer een samengestelde eenheid voor weergave in MathJax (bijv. "roede Brugge^2" of "dam^2")
-function stateTexSymbol(terms){
+// Zoek eerst of er al een eenheid in U of virtual bestaat met exact deze dimensie (bijv. m² of roede² Brugge)
+function stateTexSymbol(terms,isPlural=false){
   if(!terms.size)return '1';
+  if(terms.size===1){
+    let [[id,exp]]=terms.entries();
+    let u=U.get(id)||virtual.get(id);
+    if(exp===1&&u)return texUnit(unitDisplaySymbol(u,isPlural?2:1));
+    for(let cand of [...U.values(),...virtual.values()]){
+      if(cand.virtual&&cand.baseId===id&&cand.power===exp){
+        return texUnit(unitDisplaySymbol(cand,isPlural?2:1));
+      }
+      if(!cand.virtual&&cand.USL){
+        let p=parseUslExpr(cand.USL);
+        if(p&&p.factor.n===1n&&p.factor.d===1n&&p.terms.size===1&&p.terms.get(id)===exp){
+          return texUnit(unitDisplaySymbol(cand,isPlural?2:1));
+        }
+      }
+    }
+    let sym=u?unitDisplaySymbol(u,isPlural?2:1):id;
+    let absExp=Math.abs(exp);
+    let formatted=texUnit(formatUnitWithPower(sym,absExp));
+    return exp>0?formatted:`\\frac{1}{${formatted}}`;
+  }
   let pos=[],neg=[];
   for(let [id,exp] of terms.entries()){
     let u=U.get(id)||virtual.get(id);
-    let sym=u?.symbool||id;
+    let sym=u?unitDisplaySymbol(u,isPlural?2:1):id;
     let absExp=Math.abs(exp);
-    let baseTex=texUnit(sym);
-    let part=absExp===1?baseTex:`${baseTex}^{${absExp}}`;
+    let part=texUnit(formatUnitWithPower(sym,absExp));
     if(exp>0)pos.push(part);else neg.push(part);
   }
   let numStr=pos.length?pos.join(' \\cdot '):'1';
@@ -195,17 +289,13 @@ function stateTexSymbol(terms){
   return `\\frac{${numStr}}{${denStr}}`;
 }
 
-// Een enkele stap in de USL-graaf: vervang 1 eenheid uit 'terms' door haar USL-definitie (vooruit)
-// OF herken dat een sub-combinatie van 'terms' precies de USL-definitie van een eenheid U_k is (achteruit)
 function getNeighbors(state){
   let neighbors=[];
-  // 1. Vooruit: expandeer elke eenheid in de huidige toestand volgens haar USL
   for(let [id,exp] of state.terms.entries()){
     let u=U.get(id);
     if(!u||!u.USL)continue;
     let parsed=parseUslExpr(u.USL);
     if(!parsed)continue;
-    // Nieuwe toestand = (state.terms \ {id^exp}) * (parsed.terms)^exp
     let nextTerms=new Map(state.terms);
     nextTerms.delete(id);
     for(let [tId,tExp] of parsed.terms.entries()){
@@ -215,53 +305,56 @@ function getNeighbors(state){
       else nextTerms.set(tId,updated);
     }
     let stepFactor=powFrac(parsed.factor,exp);
-    let fromUnitTex=exp===1?texUnit(u.symbool||id):`${texUnit(u.symbool||id)}^{${exp}}`;
-    let toUnitTex=stateTexSymbol(parsed.terms);
-    if(exp!==1&&parsed.terms.size>0){
-      // Toon de enkelvoudige definitie 1 u = ... én de machtsverheffing in de stap
-      let singleTex=`1\\,${texUnit(u.symbool||id)} = ${texFrac(parsed.factor)}\\,${toUnitTex}`;
-      let powTex=exp>1?`1\\,${fromUnitTex} = ${texFrac(stepFactor)}\\,${stateTexSymbol(new Map([...parsed.terms].map(([k,v])=>[k,v*exp])))}`:null;
-      neighbors.push({
-        nextTerms,
-        factor:stepFactor,
-        defTex:powTex?[singleTex,powTex]:[singleTex]
-      });
-    }else{
-      neighbors.push({
-        nextTerms,
-        factor:stepFactor,
-        defTex:[`1\\,${fromUnitTex} = ${texFrac(stepFactor)}\\,${toUnitTex}`]
-      });
-    }
+    neighbors.push({
+      unitId:id,
+      nextTerms,
+      factor:stepFactor,
+      baseFactor:parsed.factor,
+      baseTerms:parsed.terms,
+      exp,
+      exact:parsed.exact,
+      hasExplicitC:parsed.hasExplicitC,
+      sigFigs:parsed.sigFigs
+    });
   }
   return neighbors;
 }
 
-// Vind het pad tussen start-eenheid A en eind-eenheid B via bidirectionele BFS over exacte USL-definities
-function findConversionSteps(idA,idB){
-  if(idA===idB)return [];
+// Vind de twee directe ketens naar het gemeenschappelijke knooppunt
+function findConversionPaths(idA,idB){
+  if(idA===idB)return {pathA:[],pathB:[],commonTerms:new Map([[idA,1]])};
   let startTerms=new Map([[idA,1]]),endTerms=new Map([[idB,1]]);
-  // Als A of B een virtuele eenheid is (bijv. __si__oppervlakte__centimeter), start vanaf baseId^power
   let uA=selectedUnit(idA),uB=selectedUnit(idB);
   if(uA?.virtual&&uA.baseId&&uA.power)startTerms=new Map([[uA.baseId,uA.power]]);
   if(uB?.virtual&&uB.baseId&&uB.power)endTerms=new Map([[uB.baseId,uB.power]]);
 
-  let startKey=stateKey(startTerms),endKey=stateKey(endTerms);
-  if(startKey===endKey)return [];
+  if(stateKey(startTerms)===stateKey(endTerms)){
+    return {pathA:[],pathB:[],commonTerms:startTerms};
+  }
 
-  // BFS vanaf start (vooruit) en vanaf eind (vooruit naar gemeenschappelijke basis)
   function bfsAll(initTerms){
     let visited=new Map();
     let queue=[{terms:initTerms,steps:[]}];
-    visited.set(stateKey(initTerms),[]);
+    visited.set(stateKey(initTerms),{steps:[],terms:initTerms});
     let head=0;
     while(head<queue.length&&head<500){
       let cur=queue[head++];
       for(let nb of getNeighbors(cur)){
         let k=stateKey(nb.nextTerms);
         if(!visited.has(k)){
-          let newSteps=[...cur.steps,{factor:nb.factor,defTex:nb.defTex,toTerms:nb.nextTerms,fromTerms:cur.terms}];
-          visited.set(k,newSteps);
+          let newSteps=[...cur.steps,{
+            unitId:nb.unitId,
+            factor:nb.factor,
+            baseFactor:nb.baseFactor,
+            baseTerms:nb.baseTerms,
+            exp:nb.exp,
+            exact:nb.exact,
+            hasExplicitC:nb.hasExplicitC,
+            sigFigs:nb.sigFigs,
+            toTerms:nb.nextTerms,
+            fromTerms:cur.terms
+          }];
+          visited.set(k,{steps:newSteps,terms:nb.nextTerms});
           queue.push({terms:nb.nextTerms,steps:newSteps});
         }
       }
@@ -272,11 +365,10 @@ function findConversionSteps(idA,idB){
   let mapA=bfsAll(startTerms);
   let mapB=bfsAll(endTerms);
 
-  // Zoek de gemeenschappelijke tussentoestand met het kleinste totaal aantal stappen
   let bestKey=null,bestLen=Infinity;
-  for(let [k,stepsA] of mapA.entries()){
+  for(let [k,nodeA] of mapA.entries()){
     if(mapB.has(k)){
-      let totalLen=stepsA.length+mapB.get(k).length;
+      let totalLen=nodeA.steps.length+mapB.get(k).steps.length;
       if(totalLen<bestLen){
         bestLen=totalLen;
         bestKey=k;
@@ -285,26 +377,40 @@ function findConversionSteps(idA,idB){
   }
   if(!bestKey)return null;
 
-  let pathA=mapA.get(bestKey);
-  let pathB=mapB.get(bestKey);
-  let combined=[];
+  return {
+    pathA:mapA.get(bestKey).steps,
+    pathB:mapB.get(bestKey).steps,
+    commonTerms:mapA.get(bestKey).terms
+  };
+}
 
-  for(let st of pathA){
-    combined.push({factor:st.factor,defTex:st.defTex});
+// Formateer een factor van een stap: wetenschappelijke notatie indien exact=false of c expliciet opgegeven
+function formatBaseValueTex(st){
+  if(!st.exact || st.hasExplicitC){
+    return texSci(fracToNumber(st.baseFactor));
   }
-  // Voor de terugweg van gemeenschappelijke toestand naar B keren we elke stap om
-  for(let i=pathB.length-1;i>=0;i--){
-    let st=pathB[i];
-    let invFactor=divFrac(makeFrac(1n,1n),st.factor);
-    let fromSym=stateTexSymbol(st.toTerms);
-    let toSym=stateTexSymbol(st.fromTerms);
-    // Toon zowel de originele USL-definitie (indien aanwezig) als de omgekeerde stap
-    combined.push({
-      factor:invFactor,
-      defTex:[...st.defTex,`1\\,${fromSym} = ${texFrac(invFactor)}\\,${toSym}`]
-    });
+  return texFrac(st.baseFactor);
+}
+
+// Duid één niet-triviale stap uit de USL-keten op een eigen regel (= of \approx op basis van exact)
+function stepDefinitionTex(st){
+  let u=U.get(st.unitId);
+  let leftSing=u?texUnit(unitDisplaySymbol(u,1)):texUnit(st.unitId);
+  let isPlural=Math.abs(fracToNumber(st.baseFactor))>1;
+  let rightUnitTex=stateTexSymbol(st.baseTerms,isPlural);
+  let eqSign=st.exact?'=':'\\approx';
+  let valTex=formatBaseValueTex(st);
+  return `1\\,${leftSing} ${eqSign} ${valTex}\\,${rightUnitTex}`;
+}
+
+// Formateer één factor uit de keten voor de vermenigvuldiging (met machtsverheffing als exp > 1)
+function stepFactorTex(st){
+  let valTex=formatBaseValueTex(st);
+  if(st.exp>1){
+    let needsParens=valTex.includes('\\frac') || valTex.includes('\\cdot') || valTex.includes('^') || valTex.startsWith('-');
+    return needsParens?`\\left(${valTex}\\right)^{${st.exp}}`:`{${valTex}}^{${st.exp}}`;
   }
-  return combined;
+  return valTex;
 }
 
 function unitFactor(id,seen=new Set()){
@@ -338,16 +444,96 @@ function unitFactor(id,seen=new Set()){
 }
 
 function available(q){let list=units.filter(u=>selectedSystems.has(u.referentiestelsel)&&related(u.grootheid_id,q.grootheid_id)&&u.eenheid_id!=='degree_celsius').filter(u=>{try{return Number.isFinite(unitFactor(u.eenheid_id))}catch{return false}});for(let v of virtualUnits(q))if(!list.some(u=>u.symbool===v.symbool&&Math.abs(unitFactor(u.eenheid_id)-v.factor)<Math.max(1e-30,v.factor*1e-12)))list.push(v);return list.sort((a,b)=>a.virtual?-1:b.virtual?1:coll.compare(a.naam,b.naam))}
-// Alle categorieen komen uit grootheden.csv, onafhankelijk van het gekozen stelsel.
 function refreshCategories(selected){let cats=[...new Set(quantities.map(q=>q.categorie||'overige'))];options($('category'),cats.map(c=>[c,c.replaceAll('_',' ')]),selected||$('category').value||'lengte');refreshQuantities()}
 function refreshQuantities(selected){let qs=quantities.filter(q=>(q.categorie||'overige')===$('category').value).sort((a,b)=>coll.compare(a.naam,b.naam));let chosen=selected||$('quantity').value;let preferred=qs.find(q=>q.grootheid_id===$('category').value)||qs.find(q=>available(q).length)||qs[0];options($('quantity'),qs.map(q=>[q.grootheid_id,q.naam]),qs.some(q=>q.grootheid_id===chosen)?chosen:preferred?.grootheid_id);refreshUnits()}
 function refreshUnits(fromWanted,toWanted){let q=Q.get($('quantity').value);if(!q){options($('from'),[]);options($('to'),[]);calculate();return}let list=available(q),labels=list.map(u=>[u.eenheid_id,`${u.symbool||'—'} · ${u.naam}`]);if(!list.length){options($('from'),[]);options($('to'),[]);calculate();return}let preferred=list.find(u=>u.eenheid_id===({lengte:'meter',oppervlakte:'vierkante_meter',volume:'kubieke_meter',massa:'kilogram',tijd:'second'}[q.grootheid_id]))||list.find(u=>!u.virtual&&!u.USL)||list.find(u=>u.virtual)||list[0];let from=fromWanted||$('from').value||preferred.eenheid_id;if(!list.some(u=>u.eenheid_id===from))from=preferred.eenheid_id;let to=toWanted||$('to').value;if(!list.some(u=>u.eenheid_id===to))to=list.filter(u=>u.eenheid_id!==from&&Math.abs(Math.log10(unitFactor(u.eenheid_id))-Math.log10(unitFactor(from)))>1e-9).sort((a,b)=>Math.abs(Math.log10(unitFactor(a.eenheid_id)/unitFactor(from)))-Math.abs(Math.log10(unitFactor(b.eenheid_id)/unitFactor(from))))[0]?.eenheid_id||list.find(u=>u.eenheid_id!==from)?.eenheid_id||from;options($('from'),labels,from);options($('to'),labels,to);calculate()}
 function selectedUnit(id){return U.get(id)||virtual.get(id)}
 function num(s){let t=s.trim().replace(/\s/g,'');if(t.includes(',')&&t.includes('.'))t=t.replace(/\./g,'').replace(',','.');else t=t.replace(',','.');if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(t))throw Error('Voer een geldige numerieke waarde in.');let n=Number(t);if(!Number.isFinite(n))throw Error('De waarde valt buiten het rekenbereik.');return n}
-function fmt(n){if(n===0)return '0';let a=Math.abs(n);return a>=1e10||a<1e-6?n.toExponential(7).replace('.',',').replace(/e\+?(\-?\d+)/,' · 10^$1'):Number(n.toPrecision(11)).toLocaleString('nl-BE',{maximumFractionDigits:12})}
-function texNumber(n){if(n===0)return '0';let s=Number(n.toPrecision(10)).toString();if(s.includes('e')){let [m,e]=s.split('e');return m+'\\cdot 10^{'+Number(e)+'}'}return s.replace('.', '{,}')}
-function texUnit(s){let t=String(s||'?');return '\\text{'+t.replace(/[\\{}]/g,'').replace(/([_%])/g,'\\$1').replace(/²/g,'^{2}').replace(/³/g,'^{3}').replace(/·/g,'·').replace(/ /g,' ')+'}'}
-function renderMath(lines){let el=$('calculation');el.replaceChildren();for(let line of lines){let div=document.createElement('div');div.textContent='\\('+line+'\\)';el.append(div)}if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([el]).catch(()=>{});else for(let child of el.children)child.textContent=child.textContent.replace(/\\\(|\\\)/g,'').replace(/\\(?:text|mathrm)\{([^{}]*)\}/g,'$1').replace(/\\times/g,'×').replace(/\\cdot/g,'·').replace(/\\boxed\{([^{}]*)\}/g,'$1').replace(/\\,/g,' ').replace(/\\/g,'')}
+function fmtTex(n,sigFigs=Infinity){
+  if(n===0){
+    if(Number.isFinite(sigFigs)&&sigFigs>1)return '0{,}'+'0'.repeat(sigFigs-1);
+    return '0';
+  }
+  let a=Math.abs(n);
+  if(Number.isFinite(sigFigs)){
+    let k=Math.max(1,Math.min(15,Math.floor(sigFigs)));
+    let exp=Math.floor(Math.log10(a));
+    let rounded=Number(n.toPrecision(k));
+    if(Math.abs(rounded)>=Math.pow(10,exp+1))exp+=1;
+    if(a>=1e10||a<1e-6||(exp>=k&&rounded%10===0)){
+      let [m,e]=rounded.toExponential(k-1).split('e');
+      let mStr=m.replace('.', '{,}');
+      return `${mStr} \\cdot 10^{${Number(e)}}`;
+    }
+    let decPlaces=Math.max(0,k-1-exp);
+    return rounded.toLocaleString('nl-BE',{minimumFractionDigits:decPlaces,maximumFractionDigits:decPlaces}).replace(',', '{,}');
+  }
+  if(a>=1e10||a<1e-6){
+    let [m,e]=n.toExponential(7).split('e');
+    return `${m.replace('.', '{,}')} \\cdot 10^{${Number(e)}}`;
+  }
+  return Number(n.toPrecision(11)).toLocaleString('nl-BE',{maximumFractionDigits:12}).replace(',', '{,}');
+}
+
+function renderAnswer(v,inputSigFigs,aDisp,verb,result,targetSigFigs,bDisp){
+  let ansEl=$('answer');
+  let vTex=fmtTex(v,inputSigFigs);
+  let resTex=fmtTex(result,targetSigFigs);
+  let aTex=texUnit(aDisp);
+  let bTex=texUnit(bDisp);
+  ansEl.replaceChildren();
+  let span1=document.createElement('span');
+  span1.textContent=`Een waarde van \\(${vTex}\\,${aTex}\\) ${verb}`;
+  let strong=document.createElement('strong');
+  strong.textContent=`\\(${resTex}\\,${bTex}\\)`;
+  ansEl.append(span1,strong,document.createTextNode('.'));
+  if(window.MathJax?.typesetPromise){
+    window.MathJax.typesetPromise([ansEl]).catch(()=>{});
+  }else{
+    for(let node of [span1,strong]){
+      node.textContent=node.textContent
+        .replace(/\\\(|\\\)/g,'')
+        .replace(/\\(?:text|mathrm)\{([^{}]*)\}/g,'$1')
+        .replace(/\{,\}/g,',')
+        .replace(/\^\{(-?\d+)\}/g,(_,e)=>[...e].map(c=>({'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'}[c]||c)).join(''))
+        .replace(/\\cdot/g,'·')
+        .replace(/\\,/g,' ')
+        .replace(/\\/g,'');
+    }
+  }
+}
+
+function renderMath(items){
+  let el=$('calculation');
+  el.replaceChildren();
+  for(let item of items){
+    let line=typeof item==='string'?item:item.tex;
+    let div=document.createElement('div');
+    if(typeof item==='object'&&item.cls)div.className=item.cls;
+    div.textContent='\\('+line+'\\)';
+    el.append(div);
+  }
+  if(window.MathJax?.typesetPromise){
+    window.MathJax.typesetPromise([el]).catch(()=>{});
+  }else{
+    for(let child of el.children){
+      child.textContent=child.textContent
+        .replace(/\\\(|\\\)/g,'')
+        .replace(/\\(?:text|mathrm)\{([^{}]*)\}/g,'$1')
+        .replace(/\^\{2\}/g,'²')
+        .replace(/\^\{3\}/g,'³')
+        .replace(/\^\{(-?\d+)\}/g,'^$1')
+        .replace(/\\left\(|\\right\)/g,m=>m.includes('(')?'(':')')
+        .replace(/\\times/g,'×')
+        .replace(/\\cdot/g,'·')
+        .replace(/\\approx/g,'≈')
+        .replace(/\\boxed\{([^{}]*)\}/g,'$1')
+        .replace(/\\,/g,' ')
+        .replace(/\\/g,'');
+    }
+  }
+}
+
 function link(){let url=new URL(location.href);for(let [k,v] of Object.entries({systems:[...selectedSystems].join(','),category:$('category').value,quantity:$('quantity').value,from:$('from').value,to:$('to').value,value:$('value').value})){if(v)url.searchParams.set(k,v);else url.searchParams.delete(k)}return url}
 function syncUrl(){if(!ready)return;history.replaceState(null,'',link().toString())}
 
@@ -358,53 +544,111 @@ function calculate(){
   try{
     let v=num($('value').value);
     let vFrac=decimalToFrac($('value').value);
-    let steps=findConversionSteps(a.eenheid_id,b.eenheid_id);
-    let x=texUnit(a.symbool),y=texUnit(b.symbool);
+    let paths=findConversionPaths(a.eenheid_id,b.eenheid_id);
 
-    if(steps&&steps.length>0){
-      // 1. Verzamel unieke USL-definitieregels over alle tussenstappen
-      let defLines=[];
-      let seenDefs=new Set();
-      for(let st of steps){
-        for(let line of st.defTex){
-          if(!seenDefs.has(line)){seenDefs.add(line);defLines.push(line)}
-        }
-      }
-      // 2. Vermenigvuldig beginwaarde met elke stap-breuk
-      let totalFactor=steps.reduce((acc,st)=>mulFrac(acc,st.factor),makeFrac(1n,1n));
+    let xSing=texUnit(unitDisplaySymbol(a,1));
+    let xVal=texUnit(unitDisplaySymbol(a,v));
+
+    if(paths){
+      let {pathA,pathB}=paths;
+      let nonTrivialA=pathA.filter(st=>!(st.factor.n===1n&&st.factor.d===1n));
+      let nonTrivialB=pathB.filter(st=>!(st.factor.n===1n&&st.factor.d===1n));
+
+      let allSteps=[...pathA,...pathB];
+      let isExact=allSteps.every(st=>st.exact!==false);
+      let usesExplicitC=allSteps.some(st=>st.hasExplicitC);
+      let useSciInCalc=!isExact||usesExplicitC;
+      let eqOp=isExact?'=':'\\approx';
+      let inputSigFigs=sigFigsOfStr($('value').value);
+      let factorSigFigs=allSteps.reduce((m,st)=>Math.min(m,st.sigFigs??Infinity),Infinity);
+      let targetSigFigs=Math.min(inputSigFigs,factorSigFigs);
+
+      let factorA=nonTrivialA.reduce((acc,st)=>mulFrac(acc,st.factor),makeFrac(1n,1n));
+      let factorB=nonTrivialB.reduce((acc,st)=>mulFrac(acc,st.factor),makeFrac(1n,1n));
+      let totalFactor=divFrac(factorA,factorB);
       let exactResult=mulFrac(vFrac,totalFactor);
       let result=fracToNumber(exactResult);
       if(!Number.isFinite(result))throw Error('Het resultaat valt buiten het rekenbereik.');
 
-      let multChain=[texFrac(vFrac),...steps.map(st=>texFrac(st.factor))].join(' \\times ');
-      let lines=[
-        ...defLines,
-        `${texFrac(vFrac)}\\,${x} = ${multChain}\\,${y}`
-      ];
-      // Toon vereenvoudigde breuk als tussenstap voordat het decimaal getal verschijnt
-      if(exactResult.d!==1n){
-        lines.push(`= ${texFrac(exactResult)}\\,${y}`);
+      let yRes=texUnit(unitDisplaySymbol(b,result));
+      let lines=[];
+
+      // 1. Elk verband op een eigen regel onder elkaar (met = of \approx per verband en wetenschappelijke notatie waar gevraagd)
+      let seenDefs=new Set();
+      for(let st of [...nonTrivialA,...nonTrivialB]){
+        let d=stepDefinitionTex(st);
+        if(!seenDefs.has(d)){
+          seenDefs.add(d);
+          lines.push({tex:d,cls:'defs'});
+        }
       }
-      lines.push(`\\boxed{${texNumber(result)}\\,${y}}`);
+
+      // 2. Opbouw van de factor-uitdrukking zodat iedere gebruikte factor zichtbaar blijft
+      let numTerms=nonTrivialA.map(st=>stepFactorTex(st));
+      let denTerms=nonTrivialB.map(st=>stepFactorTex(st));
+
+      let isVOne=(vFrac.n===1n&&vFrac.d===1n);
+      let vDispTex=useSciInCalc?texNumber(v):texFrac(vFrac);
+      let multParts=[];
+      if(!isVOne)multParts.push(vDispTex);
+
+      if(denTerms.length===0){
+        if(numTerms.length)multParts.push(...numTerms);
+        else if(isVOne)multParts.push('1');
+      }else{
+        let numStr=numTerms.length?numTerms.join(' \\times '):'1';
+        let denStr=denTerms.join(' \\times ');
+        multParts.push(`\\frac{${numStr}}{${denStr}}`);
+      }
+
+      let hasBreakdown=(nonTrivialA.length+nonTrivialB.length)>1||nonTrivialA.some(s=>s.exp>1)||nonTrivialB.some(s=>s.exp>1)||(!isVOne&&(nonTrivialA.length+nonTrivialB.length)>=1);
+      let finalBoxTex=useSciInCalc?texSci(result):texNumber(result);
+      if(hasBreakdown){
+        lines.push(`${vDispTex}\\,${xVal} ${eqOp} ${multParts.join(' \\times ')}\\,${yRes}`);
+        if(!useSciInCalc&&(exactResult.d!==1n||nonTrivialA.length>1||nonTrivialB.length>0)){
+          lines.push(`= ${texFrac(exactResult)}\\,${yRes}`);
+        }
+      }else if(!useSciInCalc&&exactResult.d!==1n){
+        lines.push(`${vDispTex}\\,${xVal} = ${texFrac(exactResult)}\\,${yRes}`);
+      }else if(!isExact){
+        lines.push(`${vDispTex}\\,${xVal} \\approx ${texSci(result)}\\,${yRes}`);
+      }
+
+      lines.push(`\\boxed{${finalBoxTex}\\,${yRes}}`);
       renderMath(lines);
 
-      $('answer').replaceChildren(document.createTextNode(`Een waarde van ${fmt(v)} ${a.symbool} komt overeen met `));
-      let strong=document.createElement('strong');
-      strong.textContent=`${fmt(result)} ${b.symbool}`;
-      $('answer').append(strong,document.createTextNode('.'));
+      let aDisp=unitDisplaySymbol(a,v);
+      let bDisp=unitDisplaySymbol(b,result);
+      let isApproxAns=!isExact||Number.isFinite(targetSigFigs);
+      let verb=isApproxAns?'komt bij benadering overeen met ':'komt overeen met ';
+      renderAnswer(v,inputSigFigs,aDisp,verb,result,targetSigFigs,bDisp);
     }else{
-      // Fallback voor overige USL-relaties
       let fa=unitFactor(a.eenheid_id),fb=unitFactor(b.eenheid_id),factor=fa/fb,result=v*factor;
       if(!Number.isFinite(result))throw Error('Het resultaat valt buiten het rekenbereik.');
+      let isExact=!(a.USL?.includes('exact=false')||b.USL?.includes('exact=false'));
+      let eqOp=isExact?'=':'\\approx';
+      let yFac=texUnit(unitDisplaySymbol(b,factor));
+      let yRes=texUnit(unitDisplaySymbol(b,result));
+      let facTex=isExact?texNumber(factor):texSci(factor);
       renderMath([
-        `1\\,${x} = ${texNumber(factor)}\\,${y}`,
-        `${texNumber(v)}\\,${x} = ${texNumber(v)}\\times ${texNumber(factor)}\\,${y}`,
-        `\\boxed{${texNumber(result)}\\,${y}}`
+        {tex:`1\\,${xSing} ${eqOp} ${facTex}\\,${yFac}`,cls:'defs'},
+        `${texNumber(v)}\\,${xVal} ${eqOp} ${texNumber(v)}\\times ${facTex}\\,${yRes}`,
+        `\\boxed{${texNumber(result)}\\,${yRes}}`
       ]);
-      $('answer').replaceChildren(document.createTextNode(`Een waarde van ${fmt(v)} ${a.symbool} komt overeen met `));
-      let strong=document.createElement('strong');
-      strong.textContent=`${fmt(result)} ${b.symbool}`;
-      $('answer').append(strong,document.createTextNode('.'));
+      let inputSigFigs=sigFigsOfStr($('value').value);
+      let factorSigFigs=Infinity;
+      for(let u of [a,b]){
+        if(u.USL?.includes('exact=false')){
+          let p=parseUslExpr(u.USL);
+          if(p)factorSigFigs=Math.min(factorSigFigs,p.sigFigs);
+        }
+      }
+      let targetSigFigs=Math.min(inputSigFigs,factorSigFigs);
+      let aDisp=unitDisplaySymbol(a,v);
+      let bDisp=unitDisplaySymbol(b,result);
+      let isApproxAns=!isExact||Number.isFinite(targetSigFigs);
+      let verb=isApproxAns?'komt bij benadering overeen met ':'komt overeen met ';
+      renderAnswer(v,inputSigFigs,aDisp,verb,result,targetSigFigs,bDisp);
     }
 
     $('status').textContent=(a.opmerking?.includes('reconstructie')||b.opmerking?.includes('reconstructie'))?'Let op: historische maten kunnen benaderingen zijn.':'';
@@ -420,7 +664,7 @@ function calculate(){
 function systemChoices(){return [...$('systems').querySelectorAll('input[type=checkbox]')]}
 function updateSystemLabel(){$('systemLabel').textContent='Eenhedenstelsels: '+[...selectedSystems].join(', ').replaceAll('_',' ')}
 function applySystems(systems){if(!systems.size){$('status').textContent='Selecteer minstens een eenhedenstelsel.';$('status').className='status error';return false}selectedSystems=new Set(systems);virtual.clear();updateSystemLabel();refreshCategories();return true}
-$('category').addEventListener('change',()=>refreshQuantities());$('quantity').addEventListener('change',()=>refreshUnits());$('from').addEventListener('change',calculate);$('to').addEventListener('change',calculate);$('value').addEventListener('input',calculate);window.addEventListener('mathjax-ready',()=>window.MathJax?.typesetPromise?.([$('calculation')]).catch(()=>{}));
+$('category').addEventListener('change',()=>refreshQuantities());$('quantity').addEventListener('change',()=>refreshUnits());$('from').addEventListener('change',calculate);$('to').addEventListener('change',calculate);$('value').addEventListener('input',calculate);window.addEventListener('mathjax-ready',()=>window.MathJax?.typesetPromise?.([$('calculation'),$('answer')]).catch(()=>{}));
 for(let id of ['chapter','subject'])$(id).addEventListener('change',e=>{if(e.target.value==='empty')e.target.value='main'});
 $('openSettings').addEventListener('click',()=>{for(let x of systemChoices())x.checked=selectedSystems.has(x.value);$('settings').showModal()});$('cancelSettings').addEventListener('click',()=>$('settings').close());$('settingsForm').addEventListener('submit',e=>{e.preventDefault();let chosen=new Set(systemChoices().filter(x=>x.checked).map(x=>x.value));if(applySystems(chosen))$('settings').close()});$('copyLink').addEventListener('click',async()=>{let url=link().toString();try{await navigator.clipboard.writeText(url);$('copyLink').textContent='Link gekopieerd ✓'}catch{window.prompt('Kopieer deze link:',url);$('copyLink').textContent='Kopieer link naar deze omzetting ↗'}setTimeout(()=>$('copyLink').textContent='Kopieer link naar deze omzetting ↗',2500)});
 function loadRows(q,u){if(!q[0]?.grootheid_id||!('QSL'in q[0])||!u[0]?.eenheid_id||!('USL'in u[0]))throw Error('CSV-kolommen komen niet overeen met het verwachte formaat.');quantities=q;units=u;Q=new Map(q.map(x=>[x.grootheid_id,x]));U=new Map(u.map(x=>[x.eenheid_id,x]));resolved.clear();dimCache.clear();virtual.clear();let systems=[...new Set(u.map(x=>x.referentiestelsel).filter(Boolean))].sort(coll.compare);$('systems').replaceChildren();let requested=new Set((initial.systems||systems.join(',')).split(',').filter(x=>systems.includes(x)));selectedSystems=requested.size?requested:new Set(systems);for(let sys of systems){let label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.value=sys;check.checked=selectedSystems.has(sys);label.append(check,document.createTextNode(sys.replaceAll('_',' ')));$('systems').append(label)}updateSystemLabel();refreshCategories(initial.category||(Q.get(initial.quantity)?.categorie));if(initial.quantity&&Q.has(initial.quantity)&&Q.get(initial.quantity).categorie===$('category').value){$('quantity').value=initial.quantity;refreshUnits(initial.from,initial.to)}if(initial.value!==null)$('value').value=initial.value;ready=true;calculate();$('offlineBox').hidden=true}
