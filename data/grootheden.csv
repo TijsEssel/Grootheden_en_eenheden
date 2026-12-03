@@ -1,4 +1,4 @@
-﻿²;naam;symbool;QSL;categorie;beschrijving
+grootheid_id;naam;symbool;QSL;categorie;beschrijving
 geluidsdruk;geluidsdruk;p_g;druk;akoestiek_en_trillingen;Afwijking van de statische omgevingsdruk veroorzaakt door een geluidsgolf.
 geluidsintensiteit;geluidsintensiteit;I_g;vermogen*oppervlakte^-1;akoestiek_en_trillingen;Akoestisch vermogen door een oppervlakte-eenheid loodrecht op de voortplantingsrichting.
 geluidsvermogen;geluidsvermogen;P_g;vermogen;akoestiek_en_trillingen;Totale akoestische energie uitgezonden door een geluidsbron per tijdseenheid.
