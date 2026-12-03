@@ -1,4 +1,4 @@
-grootheid_id;naam;symbool;QSL;categorie;beschrijving
+﻿grootheid_id;naam;symbool;QSL;categorie;beschrijving
 geluidsdruk;geluidsdruk;p_g;druk;akoestiek_en_trillingen;Afwijking van de statische omgevingsdruk veroorzaakt door een geluidsgolf.
 geluidsintensiteit;geluidsintensiteit;I_g;vermogen*oppervlakte^-1;akoestiek_en_trillingen;Akoestisch vermogen door een oppervlakte-eenheid loodrecht op de voortplantingsrichting.
 geluidsvermogen;geluidsvermogen;P_g;vermogen;akoestiek_en_trillingen;Totale akoestische energie uitgezonden door een geluidsbron per tijdseenheid.
@@ -180,3 +180,4 @@ gasvolume;gasvolume;;volume;volume;Erft semantiek en eenheidsstructuren via SL_c
 haver_volume;havervolume;;volume;volume;Erft semantiek en eenheidsstructuren via SL_code.
 koren_volume;korenvolume;;volume;volume;Erft semantiek en eenheidsstructuren via SL_code.
 melk_volume;melkvolume;;volume;volume;Erft semantiek en eenheidsstructuren via SL_code.
+vloeistofvolume;vloeistofvolume;;volume;volume;Erft semantiek en eenheidsstructuren via SL_code.
