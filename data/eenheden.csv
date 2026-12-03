@@ -440,7 +440,7 @@ finger;finger;finger;inch[a=7,b=8];lengte;imperial;Historische of contextafhanke
 foot;foot;ft;inch[a=12];lengte;imperial;
 furlong;furlong;fur;chain[a=10];lengte;imperial;
 hand;hand;hh;inch[a=4];lengte;imperial;
-inch;inch;in;meter[a=254,c=-4];lengte;imperial;
+inch;inch;in;centimeter[a=254,c=-2];lengte;imperial;
 league;land league;lea;mile[a=3];lengte;imperial;
 line;line;line;inch[b=12];lengte;imperial;
 link;Gunter link;li;chain[b=100];lengte;imperial;
